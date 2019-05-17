@@ -1,0 +1,1 @@
+*RecoLibry-Core* es una librería para crear sistemas recomendadores. La principal ventaja de *RecoLibry-Core* es la utilización de inyección de dependencias para construir los sistemas recomendadores. Este framework cuanta con un conjunto de componentes que se pueden unir para construir un sistema final. En esta wiki, explicaremos cómo utilizar *RecoLibry-Core*.
