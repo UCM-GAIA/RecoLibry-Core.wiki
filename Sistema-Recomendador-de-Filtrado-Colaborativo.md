@@ -4,7 +4,7 @@ En el sistema recomendador de ejemplo, vamos a utilizar los ratings que podemos 
 
 ## Configuración
 
-El primer paso es la configuración del sistema recomendador. Como hemos visto en la sección [XX](), existen dos métodos para configurar un sistema recomendador en RecoLibry-Core. En esta sección explicaremos ambos métodos para nuestro ejemplo.
+El primer paso es la configuración del sistema recomendador. Como hemos visto en la sección [Configuración de un Sistema Recomendador](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configuraci%C3%B3n-de-un-Sistema-Recomendador), existen dos métodos para configurar un sistema recomendador en RecoLibry-Core. En esta sección explicaremos ambos métodos para nuestro ejemplo.
 
 ### Extender `RecSysConfiguration`
 
