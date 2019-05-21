@@ -1,5 +1,3 @@
-# Configurar un Sistema Recomendador
-
 En *RecoLibry-Core* existen dos formas para configurar un sistema recomendador. El primero de ellos es creando una clase que extienda a `RecSysConfiguration`. La segunda forma de configurar un sistema recomendador es creando un fichero de configuración en formatio `json`.
 
 El primer método, está orientado a los usuarios que se desenvuelven mejor usando JAVA. En este caso, los enlaces de los componentes se harán a través de instrucciones de la librería [Guice]() de Google. Además, este método permite controlar mejor las instancias que creamos para nuestro sistema de recomendación. Es la mejor opción si vamos a añadir componentes que no se encuentran en la librería de RecoLibry-Core.
