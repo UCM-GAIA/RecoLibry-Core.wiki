@@ -1,6 +1,10 @@
-## Crear un sistema recomendador basado en contenido
-
 En esta sección, vamos a explicar cómo hacer un sistema recomendador basado en contenido usando **RecoLibry-Core**. En esta sección construiremos un sistema recomendador de películas que utilizará los generos de las películas para buscar películas que le puedan gustar a un usuario según los géneros que le han gustado antes. Para este recomendador usaremos el dataset de [Movielens 100K](https://grouplens.org/datasets/movielens/), en concreto el fichero `movies.csv`.
+
+## Configuración
+
+En primer lugar, vamos a explicar cómo configurar nuestro sistema recomendador. En esta sección, explicaremos las dos formas que existen para configurar nuestro sistema.
+
+### Extender `RecSysConfiguration`
 
 Comenzaremos creando la clase para configurar el sistema recomendador. Esto se hace creando una clase que exitienda a la clase abstracta `RecSysConfiguration`. Para nuestro ejemplo la llamaremos `TestConfiguration`.
 
@@ -20,7 +24,7 @@ public class TestConfiguration extends RecSysConfiguration {
 }
 ```
 
-Como podemos observar, nuestra clase debe implementar 2 funciones `generateClass()` y `configure()`. La primera función nos va a permitir crear alguna clase auxiliar que necesitemos en nuestro sistema recomendador. En nuestro caso vamos a crear una clase llamada `MovieDescription` donde se guardará la información de todas las películas. Esta clase tendrá tres atributos según el fichero `movies.csv`:
+Como podemos observar, nuestra clase debe implementar 2 funciones `generateClass()` y `configure()`. En este caso, si que implementaremos `generateClass()` para crear una clase llamada `MovieDescription` donde se guardará la información de todas las películas. Esta clase tendrá tres atributos según el fichero `movies.csv`:
 
 - `id`: Identificador de la película, de tipo `Integer`.
 - `title`: Nombre de la película, de tipo `String`.
@@ -28,7 +32,7 @@ Como podemos observar, nuestra clase debe implementar 2 funciones `generateClass
 
 A continuación, veremos los pasos para configurar el sistema recomendador.
 
-### Generar una nueva clase
+#### Generar una nueva clase
 
 Para definir la nueva clase, debemos definir en que paquete la va a crear el sistema y que nombre le vamos a dar. Para ello vamos a crear 2 atributos estáticos en `TestConfiguration` donde guardaremos esta información:
 
@@ -127,7 +131,7 @@ protected void generateClass() {
 
 Con esto habríamos definido la clase que almacenará la información de las películas. A continuación, completaremos la configuración del sistema recomendador.
 
-### Configurar el sistema recomendador
+#### Configurar componentes
 
 La configuración del sistema recomendador consiste en definir que componentes vamos a utilizar en nuestro sistema recomendador. *RecoLibry-Core* utiliza la librería *Guice* de Google que facilita la construcción del sistema recomendador.
 
@@ -405,7 +409,7 @@ protected void configure() {
 
 Esta configuración se puede hacer utilizando un fichero JSON. A continuación, explicamos cómo construir el fichero de configuración.
 
-### Fichero de configuracion del sistema recomendador
+### Fichero de configuración
 
 Otra opción, en vez de crear una clase para configurar el sistema recomendador, es crear un fichero de configuración de tipo *JSON*. El fichero contendrá 2 elementos principales: `generateClass` y `configuration`. Cada elemento permite definir las funciones `generateClass()` y `configure()` vistas en el apartado anterior.
 
@@ -607,3 +611,125 @@ El fichero de configuración resultante sería:
 ```
 
 Una vez que hemos configurado el sistema recomendador, ya sea extendiendo la clase `RecSysConfiguration` o creando un fichero de configuración, podemos construir una instancia de dicho sistema.
+
+## Crear instancia del sistema
+
+En esta sección vamos a explicar como crear una instancia del sistema recomendador que hemos definido anteriormente. Para separarlo de la configuración, vamos a crear una clase `TestRecSys`. Vamos a crear un método para crear el sistema recomendador llamado `getRecommenderSystem()`. Este método devolverá un sistema recomendador a partir de una de las configuraciones que hayamos creado. En el caso de que hayamos creado una clase para la configuración, creariamos un objeto de esa clase y se la creariamos el sistema usando el método `makeRecommender()` de la clase `RecommenderSystemFactory`:
+
+```java
+public RecommenderSystem getRecommenderSystem() {
+  //Object with recommender system configuration
+  RecSysConfiguration configuration = new TestConfiguration();
+  
+  //Make new instance of recommender system
+  RecommenderSystemFactory factory = new RecommenderSystemFactory();
+	factory.makeRecommender(configuration);
+  
+  // Return recommender system
+  return factory.getRecommender();
+}
+```
+
+En el caso de que hubiésemos creado un fichero de configuración, llamariamos a la función `makeRecommenderSystemByJson()` de la clase `RecommenderSystemFactory` con la ruta del fichero de configuración:
+
+```java
+public RecommenderSystem getRecommenderSystem() {
+  //Make new instance of recommender system
+  RecommenderSystemFactory factory = new RecommenderSystemFactory();
+	factory.makeRecommenderByJson("./configurations/configuration.json");
+  
+  // Return recommender system
+  return factory.getRecommender();
+}
+```
+
+## Ejecutar sistema recomendador
+
+Una vez que tenemos el sistema recomendador, podemos utilizar nuestro sistema recomendador. En este ejemplo, vamos a buscar que películas le podemos recomendar a un usuario que le gustan las películas con los generos de: *Aventuras*, *Fantasia* y *Infantil*.
+
+Lo primero que tenemos que obtener del sistema recomendador es como son las consultas al sistema. Para ello llamamos al método: `getQuery()` del sistema recomendador. Con este objeto podremos hacer consultas dentro del sistema recomendador:
+
+```java
+public static void main(String[] args) {
+
+  //Get recommender system
+  RecommenderSystem recSys = getRecommenderSystem();
+	
+  //Get query object
+  Query query = recSys.getQuery();
+  
+  ...
+}
+```
+
+Una vez que tenemos el objeto `Query` lo primero que tenemos que hacer es inicializar la consulta. En nuestro caso, esa inicialización hará que se inicialice un objeto `MovieDescription` vacio dentro de la query. A continuación, vamos a añadir esos generos al atributo `genres` de la consulta:
+
+```java
+public static void main(String[] args) {
+	...
+  
+  //Initialize query
+  query.initialize();
+  
+  //Add genres in our query
+  String[] genresArray = new String[]{"Adventure", "Children", "Fantasy"};
+  List<String> genres = new ArrayList<>(Arrays.asList(genresArray));
+  query.setAttributeValue("genres", genres);
+  
+  ...
+}
+```
+
+Con la query completa, ya podemos ejecutar nuestro sistema recomendador. Antes de usar el sistema recomendador, es necesario inicializarlo llamando a la función `initRecommender()`. A continuación, llamariamos a la función `recommend()` pasandole como parámetro la consulta. Cuando ya no tengamos que utilizar nuestro sistema recomendador, llamaremos a la función `closeRecommender()` para terminar su ejecución. En nuestro ejemplo esto sería así:
+
+```java
+public static void main(String[] args) {
+	...
+    
+  //Initialize recommender system
+  recSys.initRecommender();
+  
+  //Get recommendations from query
+  List<RecommenderResult> results = recSys.recommend(query);
+
+  // Close recommender system
+  recSys.closeRecommender();
+  
+  ...
+}
+```
+
+Por último, ya podemos utilizar los resultados obtenidos del sistema recomendador. En nuestro caso, vamos a imprimir los resultados. La función `main()` completa quedaría de la siguiente manera:
+
+```java
+public static void main(String[] args) {
+  //Get recommender system
+	RecommenderSystem recSys = getRecommenderSystem();
+	
+	//Get query object
+	Query query = recSys.getQuery();
+  
+  //Initialize query
+  query.initialize();
+  
+  //Add genres in our query
+  String[] genresArray = new String[]{"Adventure", "Children", "Fantasy"};
+  List<String> genres = new ArrayList<>(Arrays.asList(genresArray));
+  query.setAttributeValue("genres", genres);
+    
+  //Initialize recommender system
+  recSys.initRecommender();
+  
+  //Get recommendations from query
+  List<RecommenderResult> results = recSys.recommend(query);
+
+  // Close recommender system
+  recSys.closeRecommender();
+  
+  // Print the result of recommender system
+  for(RecommenderResult r : results)
+    System.out.println(r);
+}
+```
+
+El ejemplo completo de este sistema recomendador se encuentra dentro del paquete `es.ucm.fdi.gaia.recolibry.example` del proyecto *RecoLibry-Tests*. En concreto el *Test1* configura el sistema recomendador implementando una clase de configuración y el *Test2* usando un fichero de configuración.
