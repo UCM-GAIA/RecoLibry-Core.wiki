@@ -18,19 +18,19 @@ En esta sección, vamos a explicar como crear un nuevo proyecto Maven e incluir 
 
   Creamos un proyecto Maven seleccionando *Maven>Maven Project* y el botón *Next*. En la siguiente ventana podremos elegir la localización de nuestro proyecto. Para nuestro ejemplo lo dejaremos en *Use default Workspace location* y volvemos a pulsar el botón *Next*.
 
-  ![Maven Project option](/Users/jljorro/Desktop/Captura de pantalla 2019-05-23 a las 11.12.06.png)
+  ![Maven Project option](https://user-images.githubusercontent.com/10074365/58242855-d7ec8080-7d4f-11e9-8c36-694b270c1394.png)
 
   En la siguiene ventana, Eclipse nos muestra distintas plantillas de proyectos Maven que podemos crear.  Seleccionamos la plantilla cuyo artifac id. se llama *maven-archetype-quickstart*.
 
-  ![Basic maven template option](/Users/jljorro/Desktop/Captura de pantalla 2019-05-23 a las 11.15.35.png)
+  ![Basic maven template option](https://user-images.githubusercontent.com/10074365/58242885-e8046000-7d4f-11e9-9694-220943934a41.png)
 
   Por último, tenemos que configurar nuestro *group id*, por ejemplo *com.recolibry.example*, el *artifact Id.*, por ejemplo *RecommenderSystem* y pulsamos el botón *Finish*.
 
-  ![Maven project data](/Users/jljorro/Desktop/Captura de pantalla 2019-05-23 a las 11.19.00.png)
+  ![Maven project data](https://user-images.githubusercontent.com/10074365/58242919-f6eb1280-7d4f-11e9-88e6-142ba0090d9d.png)
 
   Con estos pasos, se habrá creado el proyecto como se ve en la siguiente imagen:
 
-  ![Project structure](/Users/jljorro/Desktop/Captura de pantalla 2019-05-23 a las 11.21.06.png)
+  ![Project structure](https://user-images.githubusercontent.com/10074365/58242946-05392e80-7d50-11e9-9e6b-75d18c385e5d.png)
 
 - **IntelliJ IDEA**: //TODO
 
