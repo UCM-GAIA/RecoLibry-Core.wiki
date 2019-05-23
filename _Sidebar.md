@@ -3,5 +3,5 @@
 - [Configuración Sistema Recomendador](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configuraci%C3%B3n-de-un-Sistema-Recomendador)
   - [Sistema Recomendador Basado en Contenido](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recommendador-Basado-en-Contenido)
   - [Sistema Recomendador de Filtrado Colaborativo](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recomendador-de-Filtrado-Colaborativo)
-- Despliegue Sistema Recomendador
+- [Despliegue Sistema Recomendador](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Despliegue-Sistema-Recomendador)
 - Ejecución Sistema Recomendador 
