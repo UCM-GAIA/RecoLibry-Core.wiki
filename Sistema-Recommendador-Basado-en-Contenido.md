@@ -1,4 +1,4 @@
-En esta sección, vamos a explicar cómo hacer un sistema recomendador basado en contenido usando **RecoLibry-Core**. En esta sección construiremos un sistema recomendador de películas que utilizará los generos de las películas para buscar películas que le puedan gustar a un usuario según los géneros que le han gustado antes. Para este recomendador usaremos el dataset de [Movielens 100K](https://grouplens.org/datasets/movielens/), en concreto el fichero `movies.csv`.
+En esta sección, vamos a explicar cómo hacer un sistema recomendador basado en contenido usando **RecoLibry-Core**. En esta sección construiremos un sistema recomendador de películas que utilizará los géneros de las películas para buscar películas que le puedan gustar a un usuario según los géneros que le han gustado antes. Para este recomendador usaremos el dataset de [Movielens 100K](https://grouplens.org/datasets/movielens/), en concreto el fichero `movies.csv`.
 
 ## Configuración
 
@@ -6,7 +6,7 @@ En primer lugar, vamos a explicar cómo configurar nuestro sistema recomendador.
 
 ### Extender `RecSysConfiguration`
 
-Comenzaremos creando la clase para configurar el sistema recomendador. Esto se hace creando una clase que exitienda a la clase abstracta `RecSysConfiguration`. Para nuestro ejemplo la llamaremos `TestConfiguration`.
+Comenzaremos creando la clase para configurar el sistema recomendador. Esto se hace creando una clase que extienda a la clase abstracta `RecSysConfiguration`. Para nuestro ejemplo la llamaremos `TestConfiguration`.
 
 ```java
 public class TestConfiguration extends RecSysConfiguration {
@@ -24,11 +24,11 @@ public class TestConfiguration extends RecSysConfiguration {
 }
 ```
 
-Como podemos observar, nuestra clase debe implementar 2 funciones `generateClass()` y `configure()`. En este caso, si que implementaremos `generateClass()` para crear una clase llamada `MovieDescription` donde se guardará la información de todas las películas. Esta clase tendrá tres atributos según el fichero `movies.csv`:
+Como podemos observar, nuestra clase debe implementar 2 funciones `generateClass()` y `configure()`. En este caso, implementaremos `generateClass()` para crear una clase llamada `MovieDescription` donde se guardará la información de todas las películas. Esta clase tendrá tres atributos según el fichero `movies.csv`:
 
 - `id`: Identificador de la película, de tipo `Integer`.
 - `title`: Nombre de la película, de tipo `String`.
-- `genres`: Lista de generos que contiene la película, de tipo `List<String>` 
+- `genres`: Lista de géneros que contiene la película, de tipo `List<String>` 
 
 A continuación, veremos los pasos para configurar el sistema recomendador.
 
@@ -54,7 +54,7 @@ String[] attribute = new String[] {name_attribute, type_attribute}
 
 Los tipos permitidos son: `Integer`, `Double`, `Float`, `String`,  `Boolean` y `List<>`. Al definir el tipo `List<>`, solo es necesario especificar el tipo del que será la lista. Una vez definidos los atributos, los añadimos en 2 listas: una para atributos de tipos simples y otra lista para los atributos de tipo lista. Vamos a ver esto con el sistema recomendador del ejemplo.
 
-Difinimos los atributos de tipo simple que, en nuestro caso, son `id` que es de tipo `Integer` y `title` que es de tipo `String`. Además, guardamos estos atributos en una lista que pasaremos más adelante al constructor de la clase. Escribimos las siguientes instrucciones en la función `generateClass`:
+Definimos los atributos de tipo simple que, en nuestro caso, son `id` que es de tipo `Integer` y `title` que es de tipo `String`. Además, guardamos estos atributos en una lista que pasaremos más adelante al constructor de la clase. Escribimos las siguientes instrucciones en la función `generateClass`:
 
 ```java
 @Override
@@ -73,7 +73,7 @@ protected void generateClass() {
 }
 ```
 
-Repetimos el proceso con los atributos de tipo lista. Cómo hemos dicho antes, solo es necesario especificar el tipo del que será la lista, en nuestro caso `String`. Estos atributos se añaden en una lista diferente:
+Repetimos el proceso con los atributos de tipo lista. Como hemos dicho antes, solo es necesario especificar el tipo del que será la lista, en nuestro caso `String`. Estos atributos se añaden en una lista diferente:
 
 ```java
 @Override
@@ -91,7 +91,7 @@ protected void generateClass() {
 }
 ```
 
-A continuación, pasamos esta información a un objeto de tipo `ClassGenerator`. Esta clase funciona con la librería *Jiowa Code Generator*. Por este motivo, cargamos una configuración que viene incluido en *RecoLibry-Core*. Una vez que creeamos un objeto `ClassGenerator` con la configuración de *Jiowa*, le pasamos la información de la clase que queremos crear:
+A continuación, pasamos esta información a un objeto de tipo `ClassGenerator`. Esta clase funciona con la librería *Jiowa Code Generator*. Por este motivo, cargamos una configuración que viene incluido en *RecoLibry-Core*. Una vez que creamos un objeto `ClassGenerator` con la configuración de *Jiowa*, le pasamos la información de la clase que queremos crear:
 
 ```java
 @Override
@@ -133,15 +133,15 @@ Con esto habríamos definido la clase que almacenará la información de las pel
 
 #### Configurar componentes
 
-La configuración del sistema recomendador consiste en definir que componentes vamos a utilizar en nuestro sistema recomendador. *RecoLibry-Core* utiliza la librería *Guice* de Google que facilita la construcción del sistema recomendador.
+La configuración del sistema recomendador consiste en definir qué componentes vamos a utilizar en nuestro sistema recomendador. *RecoLibry-Core* utiliza la librería *Guice* de Google que facilita la construcción del sistema recomendador.
 
-Para construir el sistema recomendador tendremos 2 instrucciones principales. La primera es definir que un componente del sistema recomendador será enlazar un componente del sistema recomendador a través de una clase. Por ejemplo, si queremos enlazar que nuestro algortimo de recomendación será la clase `RecommenderJColibri`, la instrucción necesaria será:
+Para construir el sistema recomendador tendremos 2 instrucciones principales. La primera es definir que un componente del sistema recomendador será enlazar un componente del sistema recomendador a través de una clase. Por ejemplo, si queremos enlazar que nuestro algoritmo de recomendación será la clase `RecommenderJColibri`, la instrucción necesaria será:
 
 ```java
 bind(RecommenderAlgorithm.class).to(RecommenderJColibri.class);
 ```
 
-Como vemos en la función `bind()` ponemos el componente del recomendador que queremos definir. En nuestro caso es `RecommenderAlgorithm`. A continuación, utilizamos la función `to()` para indicar con que clase la vamos a enlazar. Esta forma se utiliza si queremos enlazar una clase. En cambio, si queremos enlazar una instancia deberemos usar la siguiente instrucción:
+Como vemos en la función `bind()` ponemos el componente del recomendador que queremos definir. En nuestro caso es `RecommenderAlgorithm`. A continuación, utilizamos la función `to()` para indicar con qué clase la vamos a enlazar. Esta forma se utiliza si queremos enlazar una clase. En cambio, si queremos enlazar una instancia deberemos usar la siguiente instrucción:
 
 ```java
 String path = System.getProperty("user.dir") + "/csv/movies.csv"
@@ -151,7 +151,7 @@ bind(String.class)
   .toInstance(path);
 ```
 
-En este caso, queremos enlazar un componente usando un objeto concreto. Para ello debemos crear el objeto que enlazaremos, en este caso la ruta del fichero `path`. A continuación, usaremos la función `bind()` con el tipo del objeto que vamos a enlazar, en este caso es `String`. Además, usamos la instrucción `annotedWith()` para indicar que componente vamos a enlazar. En el ejemplo vamos a enlazar el componente `fileName`. Y por último, le enlazamos el objeto que hemos creado con la instrucción `toInstance()`.
+En este caso, queremos enlazar un componente usando un objeto concreto. Para ello debemos crear el objeto que enlazaremos, en este caso la ruta del fichero `path`. A continuación, usaremos la función `bind()` con el tipo del objeto que vamos a enlazar, en este caso es `String`. Además, usamos la instrucción `annotedWith()` para indicar qué componente vamos a enlazar. En el ejemplo vamos a enlazar el componente `fileName`. Y por último, le enlazamos el objeto que hemos creado con la instrucción `toInstance()`.
 
 Estos son los 2 tipos de enlaces que vamos a utilizar al construir nuestro sistema recomendador. El uso de unos u otros dependerá de cómo hay que construir el componente del sistema. Para ello, es necesario consultar la documentación del componente que queremos crear.
 
@@ -171,7 +171,7 @@ protected void configure() {
 }
 ```
 
-El algoritmo que vamos a utilizar es `RecommenderJColibri`. Este algoritmo necesita de otros componentes extras como son un conector y funciones de similitud. Comenzaremos definiendo el conector. Para este ejemplo, todas las películas están en un fichero CSV. Por lo que vamos a construir un conector de CSV (`CSVConnector`). Este conector necesita 3 elementos: un `BeansFactory` que convierte los datos del CSV en objetos Java Bean, el nombre del fichero y un valor booleano que indica si el fichero CSV tiene una fila con los nombres de las columnas. Los 3 elementos van a ser enlaces a objetos, por lo que tendremos el siguiente código:
+El algoritmo que vamos a utilizar es `RecommenderJColibri`. Este algoritmo necesita de otros componentes extras como son un conector y funciones de similitud. Comenzaremos definiendo el conector. Para este ejemplo, todas las películas están en un fichero CSV. Por lo que vamos a construir un conector de CSV (`CSVConnector`). Este conector necesita 3 elementos: un `BeansFactory` que convierte los datos del CSV en objetos Java Bean, el nombre del fichero y un valor de tipo `boolean` que indica si el fichero CSV tiene una fila con los nombres de las columnas. Los 3 elementos van a ser enlaces a objetos, por lo que tendremos el siguiente código:
 
 ```java
 protected void configure() {
@@ -215,7 +215,7 @@ protected void configure() {
 }
 ```
 
-Otro de los elementos que necesita nuestro recomendador son funciones de similitud. En jCOLIBRI se definen 2 tipos de similitud: una similitud global, que devuelve la similitud entre 2 objetos; y una o varias similitudes locales, que devuelven la similitud entre el mismo atributo de 2 objetos. Para nuestro ejemplo, queremos definir una función de similitud entre la lista de generos de una película y la lista de generos del perfil del usuario. Esta función de similitud no existe por defecto en la librería de jCOLIBRI. Por este motivo, hemos creado una clase llamada `GenresSimilarity` que implementa la interfaz `LocalSimilarityFunction` para comparar la similitud entre 2 listas de géneros. La clase resultante es la siguiente:
+Otro de los elementos que necesita nuestro recomendador son funciones de similitud. En jCOLIBRI se definen 2 tipos de similitud: una similitud global, que devuelve la similitud entre 2 objetos; y una o varias similitudes locales, que devuelven la similitud entre el mismo atributo de 2 objetos. Para nuestro ejemplo, queremos definir una función de similitud entre la lista de géneros de una película y la lista de géneros del perfil del usuario. Esta función de similitud no existe por defecto en la librería de jCOLIBRI. Por este motivo, hemos creado una clase llamada `GenresSimilarity` que implementa la interfaz `LocalSimilarityFunction` para comparar la similitud entre 2 listas de géneros. La clase resultante es la siguiente:
 
 ```java
 public class GenresSimilarity implements LocalSimilarityFunction {
@@ -281,7 +281,7 @@ protected void configure() {
 }
 ```
 
-El último elemento que necesitamos definir en el sistema recomendador es cuantas películas queremos recuperar para la recomendación. Esto se hace enlazando el número de películas del algoritmo:
+El último elemento que necesitamos definir en el sistema recomendador es cuántas películas queremos recuperar para la recomendación. Esto se hace enlazando el número de películas del algoritmo:
 
 ```java
 protected void configure() {
@@ -327,7 +327,7 @@ protected void configure() {
 }
 ```
 
-Todas las instrucciones del método `configure()` estarán dentro de un bloque try-catch para poder capturar las 2 excepciones que nos puede devovler el código: `ClassNotFoundException` y `IOException`. El resultado final será el siguiente:
+Todas las instrucciones del método `configure()` estarán dentro de un bloque try-catch para poder capturar las 2 excepciones que nos puede devolver el código: `ClassNotFoundException` y `IOException`. El resultado final será el siguiente:
 
 ```java
 protected void configure() {
@@ -459,11 +459,11 @@ Para la configuración, tendremos que definir todos los enlaces. Todos los enlac
 - `annotated`: anotación que tiene el enlace. Si no tiene anotación pondremos `null`.
 - `to`: clase o instancia que vamos a enlazar al elemento `bind`.
 
-Todos los enlaces que pongamos estarán dentro de una lista. Además, en este sistema recomendador, tenemos que definir la las configuraciones de las funciones de similitud local. Para ello, el enlace tiene un attributo más: `similarities` que contiene una lista con objectos con los siguientes atributos:
+Todos los enlaces que pongamos estarán dentro de una lista. Además, en este sistema recomendador, tenemos que definir la las configuraciones de las funciones de similitud local. Para ello, el enlace tiene un atributo más: `similarities` que contiene una lista con objetos con los siguientes atributos:
 
 - `attribute`: nombre del atributo al que se le va a aplicar la función de similitud.
 - `class`: paquete y clase a la que pertenece ese atributo.
-- `similarities`: pacquete y clase donde está definida la función de similitud.
+- `similarities`: paquete y clase donde está definida la función de similitud.
 
 En nuestro ejemplo, la configuración sería la siguiente:
 
@@ -614,7 +614,7 @@ Una vez que hemos configurado el sistema recomendador, ya sea extendiendo la cla
 
 ## Crear instancia del sistema
 
-En esta sección vamos a explicar como crear una instancia del sistema recomendador que hemos definido anteriormente. Para separarlo de la configuración, vamos a crear una clase `TestRecSys`. Vamos a crear un método para crear el sistema recomendador llamado `getRecommenderSystem()`. Este método devolverá un sistema recomendador a partir de una de las configuraciones que hayamos creado. En el caso de que hayamos creado una clase para la configuración, creariamos un objeto de esa clase y se la creariamos el sistema usando el método `makeRecommender()` de la clase `RecommenderSystemFactory`:
+En esta sección vamos a explicar como crear una instancia del sistema recomendador que hemos definido anteriormente. Para separarlo de la configuración, vamos a crear una clase `TestRecSys`. Vamos a crear un método para crear el sistema recomendador llamado `getRecommenderSystem()`. Este método devolverá un sistema recomendador a partir de una de las configuraciones que hayamos creado. En el caso de que hayamos creado una clase para la configuración, crearíamos un objeto de esa clase y se la crearíamos el sistema usando el método `makeRecommender()` de la clase `RecommenderSystemFactory`:
 
 ```java
 public RecommenderSystem getRecommenderSystem() {
@@ -645,7 +645,7 @@ public RecommenderSystem getRecommenderSystem() {
 
 ## Ejecutar sistema recomendador
 
-Una vez que tenemos el sistema recomendador, podemos utilizar nuestro sistema recomendador. En este ejemplo, vamos a buscar que películas le podemos recomendar a un usuario que le gustan las películas con los generos de: *Aventuras*, *Fantasia* y *Infantil*.
+Una vez que tenemos el sistema recomendador, podemos utilizar nuestro sistema recomendador. En este ejemplo, vamos a buscar qué películas le podemos recomendar a un usuario que le gustan las películas con los géneros de: *Aventuras*, *Fantasia* y *Infantil*.
 
 Lo primero que tenemos que obtener del sistema recomendador es como son las consultas al sistema. Para ello llamamos al método: `getQuery()` del sistema recomendador. Con este objeto podremos hacer consultas dentro del sistema recomendador:
 
@@ -732,4 +732,4 @@ public static void main(String[] args) {
 }
 ```
 
-El ejemplo completo de este sistema recomendador se encuentra dentro del paquete `es.ucm.fdi.gaia.recolibry.example` del proyecto *RecoLibry-Tests*. En concreto el *Test1* configura el sistema recomendador implementando una clase de configuración y el *Test2* usando un fichero de configuración.
+El ejemplo completo de este sistema recomendador se encuentra dentro del paquete `es.ucm.fdi.gaia.recolibry.example` del proyecto *RecoLibry-Examples*. En concreto el *Test1* configura el sistema recomendador implementando una clase de configuración y el *Test2* usando un fichero de configuración.
