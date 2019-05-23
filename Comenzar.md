@@ -14,7 +14,7 @@ En esta sección, vamos a explicar como crear un nuevo proyecto Maven e incluir 
 
   Abrimos Eclipse y nos dirigimos a la opción *File>New>Project…* del menú de opciones. A continuación, se nos mostrará una ventana como la siguiente:
 
-  ![New Project window](/Users/jljorro/Desktop/Captura de pantalla 2019-05-23 a las 11.09.10.png)
+  ![New Project window](https://user-images.githubusercontent.com/10074365/58242810-c2775680-7d4f-11e9-9c01-035ddc55e889.png)
 
   Creamos un proyecto Maven seleccionando *Maven>Maven Project* y el botón *Next*. En la siguiente ventana podremos elegir la localización de nuestro proyecto. Para nuestro ejemplo lo dejaremos en *Use default Workspace location* y volvemos a pulsar el botón *Next*.
 
