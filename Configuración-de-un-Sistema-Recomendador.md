@@ -1,6 +1,6 @@
-En *RecoLibry-Core* existen dos formas para configurar un sistema recomendador. El primero de ellos es creando una clase que extienda a `RecSysConfiguration`. La segunda forma de configurar un sistema recomendador es creando un fichero de configuración en formatio `json`.
+En *RecoLibry-Core* existen dos formas para configurar un sistema recomendador. El primero de ellos es creando una clase que extienda a `RecSysConfiguration`. La segunda forma de configurar un sistema recomendador es creando un fichero de configuración en formato `json`.
 
-El primer método, está orientado a los usuarios que se desenvuelven mejor usando JAVA. En este caso, los enlaces de los componentes se harán a través de instrucciones de la librería [Guice]() de Google. Además, este método permite controlar mejor las instancias que creamos para nuestro sistema de recomendación. Es la mejor opción si vamos a añadir componentes que no se encuentran en la librería de RecoLibry-Core.
+El primer método, está orientado a los usuarios que se desenvuelven mejor usando JAVA. En este caso, los enlaces de los componentes se harán a través de instrucciones de la librería [Guice](https://github.com/google/guice) de Google. Además, este método permite controlar mejor las instancias que creamos para nuestro sistema de recomendación. Es la mejor opción si vamos a añadir componentes que no se encuentran en la librería de RecoLibry-Core.
 
 Por otro lado, el fichero de configuración simplifica la forma en la que se define un sistema recomendador. Es muy recomendable para aquellos sistemas que van a utilizar componentes existentes en *RecoLibry-Core*, aunque también pueden incluir componentes nuevos. También, esta forma permite crear herramientas visuales que permitan configurar un sistema recomendador, devolviendo la configuración del usuario a través de un fichero `json`.
 
@@ -28,7 +28,7 @@ public class TestConfiguration extends RecSysConfiguration {
 
 El primer método (`generateClass()`) nos permitirá crear clases auxiliares que necesite nuestro sistema recomendador. Por ejemplo, en los sistemas recomendadores basados en contenido se utiliza esta función para generar las clases beans que almacenarán la descripción de los items. Por otro lado, la función `configure()` nos permite enlazar los componentes que utilizaremos en los sistemas recomendadores.
 
-Cuando necesitamos implementar una nueva clase, las primeras instrucciones que tenemos que añadir en la configuración son: `generateClass()` para crear la clase, `compile()` para compilarla y almacenar en una variable la clase que hemos creado. La función `compile()` es una función que heredamos de `RecSysConfiguration`. Sii hemos implementado la función `generateClass()`, nuestra configuración comenzará así:
+Cuando necesitamos implementar una nueva clase, las primeras instrucciones que tenemos que añadir en la configuración son: `generateClass()` para crear la clase, `compile()` para compilarla y almacenar en una variable la clase que hemos creado. La función `compile()` es una función que heredamos de `RecSysConfiguration`. Si hemos implementado la función `generateClass()`, nuestra configuración comenzará así:
 
 ```java
 protected void configure() {
@@ -62,7 +62,7 @@ bind(Object.class)
   .toInstance(instance);
 ```
 
-Como se puede observar, este tipo de enlaces llevan una anotiación. Esto es porque en muchas ocasiones tenemos enlaces que son del mismo tipo, por ejemplo, de tipo `String`. Por este motivo en *RecoLibry-Core* hemos creado anotaciones para diferenciar cada uno de los enlaces. Según el tipo de recomendador, debemos consultar la documentación para conocer la anotación y de que tipo es cada enlace.
+Como se puede observar, este tipo de enlaces llevan una anotación. Esto es porque en muchas ocasiones tenemos enlaces que son del mismo tipo, por ejemplo, de tipo `String`. Por este motivo en *RecoLibry-Core* hemos creado anotaciones para diferenciar cada uno de los enlaces. Según el tipo de recomendador, debemos consultar la documentación para conocer la anotación y de qué tipo es cada enlace.
 
 Según el sistema recomendador que queramos diseñar, podrán necesitar más componentes. Para ello, lo mejor es consultar en esta documentación el sistema de recomendación en particular que queramos diseñar.
 
@@ -77,7 +77,7 @@ En el caso de que necesitemos generar una clase auxiliar, el valor para `generat
 
 - `packageName`: nombre del paquete donde vamos a crear la clase auxiliar.
 - `className`: nombre de la clase auxiliar que vamos a crear.
-- `attributes`: lista con todos los atributos de tipos simples (`Integer`, `Double`, `Float`, `String`,  `Boolean`) que tendra la clase. Cada atributo tendrá un valor `name` con el nombre del atributo y `type` con su correspondiente tipo.
+- `attributes`: lista con todos los atributos de tipos simples (`Integer`, `Double`, `Float`, `String`,  `Boolean`) que tendrá la clase. Cada atributo tendrá un valor `name` con el nombre del atributo y `type` con su correspondiente tipo.
 - `attributesList`: lista con todos los atributos de tipo `List<>`. Igual que los atributos simples, estos tendrán un valor `name` con el nombre del atributo y un valor `type` con el tipo de lista del atributos.
 
 El formato del objeto para generar una clase será:
