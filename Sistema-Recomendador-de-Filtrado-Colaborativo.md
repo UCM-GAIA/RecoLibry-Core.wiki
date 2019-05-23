@@ -26,7 +26,7 @@ public class TestConfiguration extends RecSysConfiguration {
 }
 ```
 
-Para este sistema recomendador no es necesario generar ninguna clase auxiliar. El motivo es que nuestro sistema tendrá un modelo donde guardará la información de los ratings que han hecho los usuarios a los items. Por este motivo, la función `generateClass()` quedará vacia.
+Para este sistema recomendador no es necesario generar ninguna clase auxiliar. El motivo es que nuestro sistema tendrá un modelo donde guardará la información de los ratings que han hecho los usuarios a los items. Por este motivo, la función `generateClass()` quedará vacía.
 
 Lo que si debemos completar es la función que define cómo se construye el sistema recomendador. Esto lo haremos generando los enlaces de cada uno de los componentes que necesitamos. El primer conjunto de enlaces que vamos a definir son los que nos permitan construir el modelo de datos. Para la configuración del modelo necesitamos: el fichero donde se almacenan los ratings y el delimitador que separa los campos del fichero `csv`:
 
@@ -50,7 +50,7 @@ protected void configure() {
 }
 ```
 
-A continuación, vamos a definir la función de similitud que utilizaremos en nuestro sistema para determinar cuanto se parecen los usuarios entre ellos. Para definir un función de similitud entre usuario, debemos espicificar 2 componentes a la clase `MahoutUserSimilarity`. Estos son: el tipo de función de similitud (que puede ser `CityBlock`, `Euclidean`, `LogLike`, `Pearson`, `Spearman`, `Tanimoto` y `UncenteredCosine`) y el `DataModel`. Añadiriamos los siguientes enlaces en nuestra configuración:
+A continuación, vamos a definir la función de similitud que utilizaremos en nuestro sistema para determinar cuanto se parecen los usuarios entre ellos. Para definir un función de similitud entre usuario, debemos especificar 2 componentes a la clase `MahoutUserSimilarity`. Estos son: el tipo de función de similitud (que puede ser `CityBlock`, `Euclidean`, `LogLike`, `Pearson`, `Spearman`, `Tanimoto` y `UncenteredCosine`) y el `DataModel`. Añadiriamos los siguientes enlaces en nuestra configuración:
 
 ```java
 protected void configure() {
@@ -209,7 +209,7 @@ En este caso, solo necesitamos completar la lista de enlaces a través del atrib
 
 ## Despliegue
 
-En esta sección vamos a explicar como crear una instancia del sistema recomendador que hemos definido anteriormente. Para separarlo de la configuración, vamos a crear una clase `TestRecSys`. Vamos a crear un método para crear el sistema recomendador llamado `getRecommenderSystem()`. Este método devolverá un sistema recomendador a partir de una de las configuraciones que hayamos creado. En el caso de que hayamos creado una clase para la configuración, creariamos un objeto de esa clase y se la creariamos el sistema usando el método `makeRecommender()` de la clase `RecommenderSystemFactory`:
+En esta sección vamos a explicar cómo crear una instancia del sistema recomendador que hemos definido anteriormente. Para separarlo de la configuración, vamos a crear una clase `TestRecSys`. Vamos a crear un método para crear el sistema recomendador llamado `getRecommenderSystem()`. Este método devolverá un sistema recomendador a partir de una de las configuraciones que hayamos creado. En el caso de que hayamos creado una clase para la configuración, crearíamos un objeto de esa clase y se la crearíamos el sistema usando el método `makeRecommender()` de la clase `RecommenderSystemFactory`:
 
 ```java
 public RecommenderSystem getRecommenderSystem() {
@@ -225,7 +225,7 @@ public RecommenderSystem getRecommenderSystem() {
 }
 ```
 
-En el caso de que hubiésemos creado un fichero de configuración, llamariamos a la función `makeRecommenderSystemByJson()` de la clase `RecommenderSystemFactory` con la ruta del fichero de configuración:
+En el caso de que hubiésemos creado un fichero de configuración, llamaríamos a la función `makeRecommenderSystemByJson()` de la clase `RecommenderSystemFactory` con la ruta del fichero de configuración:
 
 ```java
 public RecommenderSystem getRecommenderSystem() {
@@ -240,9 +240,9 @@ public RecommenderSystem getRecommenderSystem() {
 
 ## Ejecución
 
-Una vez que tenemos el sistema recomendador, podemos utilizar nuestro sistema recomendador. En este ejemplo, vamos a buscar que películas que le podemos recomendador a un usuario de nuestro sistema, en el ejemplo será el usuario 414,
+Una vez que tenemos el sistema recomendador, podemos utilizar nuestro sistema recomendador. En este ejemplo, vamos a buscar que películas que le podemos recomendador a un usuario de nuestro sistema, en el ejemplo será el usuario 414.
 
-Lo primero que tenemos que obtener del sistema recomendador es como son las consultas al sistema. Para ello llamamos al método: `getQuery()` del sistema recomendador. Con este objeto podremos hacer las consultas dentro del sistema recomendador:
+Lo primero que tenemos que obtener del sistema recomendador es cómo son las consultas al sistema. Para ello llamamos al método: `getQuery()` del sistema recomendador. Con este objeto podremos hacer las consultas dentro del sistema recomendador:
 
 ```java
 public static void main(String[] args) {
@@ -326,4 +326,4 @@ public static void main(String[] args) {
 }
 ```
 
-El ejemplo completo de este sistema recomendador se encuentra dentro del paquete `es.ucm.fdi.gaia.recolibry.example` del proyecto *RecoLibry-Tests*. En concreto el *Test3* configura el sistema recomendador implementando una clase de configuración y el *Test4* usando un fichero de configuración.
+El ejemplo completo de este sistema recomendador se encuentra dentro del paquete `es.ucm.fdi.gaia.recolibry.example` del proyecto *RecoLibry-Examples*. En concreto el *Test3* configura el sistema recomendador implementando una clase de configuración y el *Test4* usando un fichero de configuración.
