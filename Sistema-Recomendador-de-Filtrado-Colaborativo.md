@@ -248,10 +248,10 @@ Lo primero que tenemos que obtener del sistema recomendador es como son las cons
 public static void main(String[] args) {
 
   //Get recommender system
-	RecommenderSystem recSys = getRecommenderSystem();
+  RecommenderSystem recSys = getRecommenderSystem();
 	
-	//Get query object
-	Query query = recSys.getQuery();
+  //Get query object
+  Query query = recSys.getQuery();
   
   ...
 }
@@ -267,7 +267,8 @@ public static void main(String[] args) {
   query.initialize();
   
   // Set user id. in the query object
-  query.setBean(user);
+  long user = 414;
+  query.setAttributeValue("userId", user);
   
   ...
 }
@@ -296,18 +297,20 @@ Por último, ya podemos utilizar los resultados obtenidos del sistema recomendad
 
 ```java
 public static void main(String[] args) {
-  //Get recommender system
-	RecommenderSystem recSys = getRecommenderSystem();
-	
-	//Get query object
-	Query query = recSys.getQuery();
+ 
+ //Get recommender system 
+ RecommenderSystem recSys = getRecommender();
+
+ //Get query object
+ Query query = recSys.getQuery();
+
+ //Initialize query
+ query.initialize();
   
-  //Initialize query
-  query.initialize();
-  
-  // Set user id. in the query object
-  query.setBean(user);
-    
+ // Set user id. in the query object
+ long user = 414;
+ query.setAttributeValue("userId", user);
+
   //Initialize recommender system
   recSys.initRecommender();
   
@@ -316,8 +319,8 @@ public static void main(String[] args) {
 
   // Close recommender system
   recSys.closeRecommender();
-  
-  // Print the result of recommender system
+
+  //Print results
   for(RecommenderResult r : results)
     System.out.println(r);
 }
