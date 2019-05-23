@@ -26,4 +26,4 @@ public RecommenderSystem static getRecommenderSystem() {
   return factory.getRecommender();
 }
 ```
-Con esto tendríamos la instancia del sistema recomendador. Continua con [Ejecución de Sistema Recomendador]()
+Con esto tendríamos la instancia del sistema recomendador. Continua con [Ejecución de Sistema Recomendador](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Ejecuci%C3%B3n-del-Sistema-Recomendador).
