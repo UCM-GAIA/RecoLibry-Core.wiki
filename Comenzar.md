@@ -1,5 +1,3 @@
-*RecoLibry-Core* es una librería para crear sistemas recomendadores. La principal ventaja de *RecoLibry-Core* es la utilización de inyección de dependencias para construir los sistemas recomendadores. Este framework cuanta con un conjunto de componentes que se pueden unir para construir un sistema final. En esta wiki, explicaremos cómo utilizar *RecoLibry-Core*.# Comenzar
-
 RecoLibry-Core es una librería para crear sistemas recomendadores para JAVA. Antes de usar nuestra librería tenemos que comprobar que nuestro equipo tiene el siguiente software instalado:
 
 - [Java SDK 8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
