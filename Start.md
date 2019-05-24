@@ -46,4 +46,4 @@ Next, we need to add RecoLibry-Core as a dependency of our project. To do that, 
 </dependency>
 ```
 
-When we add the dependency, we save the project and we update using Maven. Maven add all dependencies added in `pom.xml` file. If RecoLibry-Core is added correctly, you can continue with the [recommender system conguration]().
+When we add the dependency, we save the project and we update using Maven. Maven add all dependencies added in `pom.xml` file. If RecoLibry-Core is added correctly, you can continue with the [recommender system configuration]().
