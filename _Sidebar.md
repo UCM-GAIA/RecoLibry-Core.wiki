@@ -11,8 +11,8 @@
 
 
 
-:gb:**[Develop guide](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Home-English)**:
-- [Start]()
+:gb:**[Development guide](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Home-English)**:
+- [Start](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Start)
 - [Recommender System Configuration]()
 - [Deploy Recommender System]()
 - [Launch Recommender System]()
