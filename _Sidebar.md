@@ -1,7 +1,23 @@
-**[Guía Desarrollo](https://github.com/UCM-GAIA/RecoLibry-Core/wiki)**:
+:es:**[Guía Desarrollo](https://github.com/UCM-GAIA/RecoLibry-Core/wiki)**:
 - [Comenzar](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Comenzar)
 - [Configuración Sistema Recomendador](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configuraci%C3%B3n-de-un-Sistema-Recomendador)
-  - [Sistema Recomendador Basado en Contenido](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recommendador-Basado-en-Contenido)
-  - [Sistema Recomendador de Filtrado Colaborativo](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recomendador-de-Filtrado-Colaborativo)
 - [Despliegue Sistema Recomendador](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Despliegue-Sistema-Recomendador)
 - [Ejecución del Sistema Recomendador](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Ejecuci%C3%B3n-del-Sistema-Recomendador)
+- Ejemplos:
+	- [Sistema Recomendador Basado en Contenido 1](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recommendador-Basado-en-Contenido)
+	- [Sistema Recomendador Basado en Contenido 2](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recommendador-Basado-en-Contenido)
+  	- [Sistema Recomendador de Filtrado Colaborativo 1](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recomendador-de-Filtrado-Colaborativo)
+  	- [Sistema Recomendador de Filtrado Colaborativo 2](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recomendador-de-Filtrado-Colaborativo)
+
+
+
+:gb:**[Develop guide]()**:
+- [Start]()
+- [Recommender System Configuration]()
+- [Deploy Recommender System]()
+- [Launch Recommender System]()
+- Exmaples:
+	- [Content-Based Recommender System 1]()
+	- [Content-Based Recommender System 2]()
+  	- [Collaborative Filtering Recommender System 1]()
+  	- [Collaborative Filtering Recommender System 2]()
