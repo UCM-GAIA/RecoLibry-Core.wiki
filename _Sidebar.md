@@ -16,7 +16,7 @@
 - [Recommender System Configuration]()
 - [Deploy Recommender System]()
 - [Launch Recommender System]()
-- Exmaples:
+- Examples:
 	- [Content-Based Recommender System 1]()
 	- [Content-Based Recommender System 2]()
   	- [Collaborative Filtering Recommender System 1]()
