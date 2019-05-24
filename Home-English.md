@@ -1,0 +1,13 @@
+This wiki explains how to develop recommendation systems using the **RecoLibry-Core** framework. The content of this wiki is:
+
+1. [Start]()
+2. [Recommender System Configuration]()
+3. [Deploy Recommender System]()
+4. [Launch Recommender System]()
+5. Examples:
+  - [Content-Based Recommender System 1]()
+  - [Content-Based Recommender System 2]()
+  - [Collaborative Filtering Recommender System 1]()
+  - [Collaborative Filtering Recommender System 2]()
+
+If you want to see some examples of recommended systems implemented with this library, you can visit the repository [RecoLibry-Examples](https://github.com/jljorro/RecoLibry-Examples).
