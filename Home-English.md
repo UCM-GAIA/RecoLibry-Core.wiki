@@ -1,7 +1,7 @@
 This wiki explains how to develop recommendation systems using the **RecoLibry-Core** framework. The content of this wiki is:
 
 1. [Start]()
-2. [Recommender System Configuration]()
+2. [Recommender System Configuration](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configure-Recommender-System)
 3. [Deploy Recommender System]()
 4. [Launch Recommender System]()
 5. Examples:
