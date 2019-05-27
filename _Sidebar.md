@@ -13,7 +13,7 @@
 
 :gb:**[Development guide](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Home-English)**:
 - [Start](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Start)
-- [Recommender System Configuration]()
+- [Recommender System Configuration](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configure-Recommender-System)
 - [Deploy Recommender System]()
 - [Launch Recommender System]()
 - Examples:
