@@ -1,7 +1,7 @@
 En esta sección vamos a explicar cómo crear una instancia del sistema recomendador que hemos definido anteriormente. Para separarlo de la configuración, vamos a crear una clase `TestRecSys`. Vamos a crear un método estático para crear el sistema recomendador llamado `getRecommenderSystem()`. Este método devolverá un sistema recomendador a partir de una de las configuraciones que hayamos creado. En el caso de que hayamos creado una clase para la configuración, crearíamos un objeto de esa clase y usamos el método `makeRecommender()` de la clase `RecommenderSystemFactory` para crear una instancia del sistema recomendador:
 
 ```java
-public RecommenderSystem static getRecommenderSystem() {
+public static RecommenderSystem getRecommenderSystem() {
   //Object with recommender system configuration
   RecSysConfiguration configuration = new TestConfiguration();
   
