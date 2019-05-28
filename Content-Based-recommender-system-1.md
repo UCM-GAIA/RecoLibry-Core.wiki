@@ -2,7 +2,7 @@ In this section, we explain how to build a content-based recommender system with
 
 The schema of our project will be as follow:
 
-//AÑADIR IMAGEN
+![Project Structure](https://user-images.githubusercontent.com/10074365/58484860-386e2a00-8163-11e9-87c6-b2497d104ce2.png)
 
 Next, we add the RecoLibry-Core in our project adding the dependency in our `pom.xml` file. To remember that you can visit the [Start section](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Start).
 
