@@ -3,7 +3,7 @@ This wiki explains how to develop recommendation systems using the **RecoLibry-C
 1. [Start]()
 2. [Recommender System Configuration](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configure-Recommender-System)
 3. [Deploy Recommender System](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Deploy-recommender-system)
-4. [Launch Recommender System]()
+4. [Execute Recommender System](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Recommender-System-execution)
 5. Examples:
     - [Content-Based Recommender System 1]()
     - [Content-Based Recommender System 2]()
