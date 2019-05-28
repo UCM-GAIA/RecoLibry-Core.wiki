@@ -1,0 +1,73 @@
+After [creating an instance of the recommender system](), we explain the classes and steps to execute the system. There are 3 classes that we use during the execution of our recommender system:
+
+- `Query`: class to save all information about the query that we want to execute in the recommender system.
+- `RecommenderSystem`: the instance of the recommender systems created.
+- `RecommenderResult`: class to save a result of the recommender system. This result contains the item recommended and a recommendation value.
+
+The first step is to create a new recommender system and save it in a variable:
+
+```java
+RecommenderSystem recSys = getRecommenderSystem();
+```
+
+When we have our recommender system object, we can work with the elements defined before. Next, we explain how to work with each element.
+
+## `Query`
+
+As mentioned before, a `Query` type object stores the information that we will send to the recommendation system as a query. For example, in a collaborative filtering recommendation system, it could be the user's identifier.
+
+The recommendation system returns the correct instance of `Query`. To do this, we will execute the `getQuery()` method in the recommender system:
+
+```java
+Query query = recSys.getQuery();
+```
+
+When the system returns the query object, its attributes are not initializated. To initialize these attributes is necessary to execute the `initialize()` method of our query:
+
+```java
+query.initialize();
+```
+
+When we initialized our query object, we can work with the attributes of our query. The actions we can execute are:
+
+- `getAttributesNames()`: it returns the name and data type of all query´s attributes.
+
+- `setAttributeName(name,value)`: it sets the value sent in the value parameter in the attribute with the corresponding name. For example, to set the user identity in our query, we must execute these instructions:
+
+  ```java
+  long user = 414;
+  query.setAttributeValue("userId", user);
+  ```
+
+- `getAttributeValue(name)`: it returns the value that contains the attribute with the corresponding name.
+
+When we want to clean all the information in the query object, we can execute the `initialize()` method. If we complete the query, we can see it to our recommender system.
+
+## `RecommenderSystem`
+
+To execute the recommender system, we need to execute the following steps:
+
+- **Initialize:** The first step is to initialize the recommender system. This method executes all necessary actions to prepare the recommender system. For example, in a content-based recommender system, this step load all items information in the system. We need to execute this step once.
+- **Recommend:** Next, we execute the query to obtain a recommendation. We can execute this step as we want. In every execution, the recommender system returns a list of `RecommenderResult`.
+- **Close:** When we finish executing the recommender system, it is necessary to close it correctly. We execute it when we finish using the recommender system.
+
+An example to execute a query in the recommender system is:
+
+```java
+recSys.initRecommender();
+
+List<RecommenderResult> results = recSys.recommend(Query);
+
+recSys.closeRecommender();
+```
+
+Next, we explain all the methods that we can execute in the recommended results.
+
+## `RecommenderResult`
+
+A recommender system result is saved in a RecommenderResult object. It contains 2 attributes:
+
+- **Recommended Item:** The item returned as a recommendation by the system. The item class depends on the recommender system type.
+- **Recommendaiton value:** It is a numeric value that represents the recommendation level of the corresponding item. The range of this value will depend on the recommender system built.
+
+In addition, it contains a method get for each element and a method `toString()` that return both elements in text format.
