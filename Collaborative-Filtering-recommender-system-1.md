@@ -1,5 +1,12 @@
 In this section, we explain how to configure, deploy and execute a **collaborative filtering recommender system** with *RecoLibry-Core*. This example implements a recommender system for movies. To build this recommender system, it is necessary to download the file `ratings.csv` from [Movielens 100K](https://grouplens.org/datasets/movielens/) dataset and insert it in your project.
 
+---
+**NOTE**
+
+You have to remove the first line of the `ratings.csv` file.
+
+---
+
 The schema of our project will be as follow:
 
 ![Project structure](https://user-images.githubusercontent.com/10074365/58552127-f05a1080-8211-11e9-8867-d603def26c39.png)
