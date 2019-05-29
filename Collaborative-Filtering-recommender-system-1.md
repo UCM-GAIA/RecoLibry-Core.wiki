@@ -10,7 +10,7 @@ Next, we add the RecoLibry-Core in our project adding the dependency in our `pom
 
 First, we are going to configure the recommender system. This example configures the system implementing a JAVA class. We create a new class called `TestConfiguration` that extends the `RecSysConfiguration` class. It must to implement `generateClass()` and `configure()`:
 
-```
+```java
 public class TestConfiguration extends RecSysConfiguration {
   
   @Override
@@ -34,7 +34,7 @@ In our example, we will use the `RecommenderMahoutCFUser` algorithm. This algori
 
 Our data model is a `MahoutFileDataModel`. This component needs two attributes that we will link in the configuration: a file where is saved the ratings and the delimiter used in our CSV file. We write these links in our configuration method:
 
-```
+```java
 protected void configure() {
   
   //Define file object
@@ -92,7 +92,7 @@ protected void configure() {
 
 After the definition of the similarity function, we must define how to apply the Nearest-Neighborhood algorithm. In this example, we use the `MahoutUserNeighborhood` and it needs 5 components: a similarity function, a data model, type of algorithm, number of users to return and a threshold. The first two components are defined before. We must define the other three components. Our type of algorithm will be a `NearestN`, it's mean, the algorithm will calculate the recommendation using the N nearest users. Next, we define how many users we want to use. In this case 5 users. Our example doesn't use the last component. For this reason, we define it with a value 0. Then, we write the next code:
 
-```
+```java
 protected void configure() {
   ...
  
@@ -117,7 +117,7 @@ protected void configure() {
 
 Next, we can define the neighborhood component that we will use in our system:
 
-```
+```java
 protected void configure() {
   ...
   
@@ -131,7 +131,7 @@ protected void configure() {
 
 The next step is to define the maximum number of recommendations that we want to obtain from the system. We set this value in 15. Finally, we can define the algorithm and the query that the recommender system will use:
 
-```
+```java
 protected void configure() {
   ...
   
