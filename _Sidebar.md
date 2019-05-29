@@ -19,5 +19,5 @@
 - Examples:
 	- [Content-Based Recommender System 1](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Content-Based-recommender-system-1)
 	- [Content-Based Recommender System 2]()
-  	- [Collaborative Filtering Recommender System 1]()
+  	- [Collaborative Filtering Recommender System 1](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Collaborative-Filtering-recommender-system-1)
   	- [Collaborative Filtering Recommender System 2]()
