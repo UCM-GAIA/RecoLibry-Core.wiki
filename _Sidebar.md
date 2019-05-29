@@ -18,6 +18,6 @@
 - [Execute Recommender System](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Recommender-System-execution)
 - Examples:
 	- [Content-Based Recommender System 1](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Content-Based-recommender-system-1)
-	- [Content-Based Recommender System 2]()
+	- [Content-Based Recommender System 2](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Content-Based-recommender-system-2)
   	- [Collaborative Filtering Recommender System 1](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Collaborative-Filtering-recommender-system-1)
   	- [Collaborative Filtering Recommender System 2]()
