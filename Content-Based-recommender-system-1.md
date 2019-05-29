@@ -112,7 +112,7 @@ protected void generateClass() {
 
 Finally, we configure the Jiowa engine to build the new class based on the `ClassGenerator` object. In addition, we must define the path where we want to save the java file for our new class:
 
-```
+```java
 @Override
 protected void generateClass() {
 	...
@@ -329,7 +329,7 @@ public class Main {
 In this section, we will complete the method to obtain an instance of the system.  In this method, we will create an object of the `TestConfiguration` class. Next, we will create the recommender system using the `RecommenderSystemFactory`. To do that, we call the method `makeRecommender()` with our configuration. Finally, we return the system created:
 
 ```java
-public RecommenderSystem getRecommenderSystem() {
+public static RecommenderSystem getRecommenderSystem() {
   //Object with recommender system configuration
   RecSysConfiguration configuration = new TestConfiguration();
   
