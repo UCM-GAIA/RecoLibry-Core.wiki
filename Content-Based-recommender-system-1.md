@@ -1,4 +1,4 @@
-In this section, we explain how to build a content-based recommender system with **RecoLibry-Core**. We will make a recommender system of movies. It will recommend movies with similar genres than a user profile. To build this recommender system, it is necessary to download the file `movies.csv` form [Movielens 100K](https://grouplens.org/datasets/movielens/) dataset and inserts it in your project.
+In this section, we explain how to build a content-based recommender system with **RecoLibry-Core**. We will make a recommender system of movies. It will recommend movies with similar genres than a user profile. To build this recommender system, it is necessary to download the file `movies.csv` form [Movielens 100K](https://grouplens.org/datasets/movielens/) dataset and insert it in your project.
 
 The schema of our project will be as follow:
 
