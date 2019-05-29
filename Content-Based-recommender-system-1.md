@@ -363,7 +363,7 @@ public static void main(String[] args) {
 }
 ```
 
-Next, we need to prepare our query before to execute in our recommender system. To do that, we call the query method `initialize()`. Before that, we add the `genres` of the user in the attribute genre of `MovieDescription`:
+Next, we need to prepare our query before to execute in our recommender system. To do that, we call the query method `initialize()`. After that, we add the `genres` of the user in the attribute genre of `MovieDescription`:
 
 ```java
 public static void main(String[] args) {
