@@ -188,15 +188,13 @@ public static RecommenderSystem getRecommenderSystem() {
 
 Now, we can execute our recommender system.
 
-
-
 ## Execute a recommender system
 
 Finally, we can run our recommender system configured before. In this example, we will ask our system which movies recommend to the user with identity number 414.
 
 First, we call the method to obtain the recommender system that we will execute. Next, we call the method `getQuery()` in our recommender system. It returns the query object that can use in our system:
 
-```
+```java
 public static void main(String[] args) {
 
   //Get recommender system
@@ -211,7 +209,7 @@ public static void main(String[] args) {
 
 Next, we need to prepare our query before to execute in our recommender system. To do that, we call the query method initialize(). After that, we add the user identity in the attribute `userId` of the query:
 
-```
+```java
 public static void main(String[] args) {
 	...
   
@@ -228,7 +226,7 @@ public static void main(String[] args) {
 
 At this moment, our query contains all information and we can send it to the recommender system. Before executing the recommender system, we must call the function `initRecommender()`. Next, we execute the method `recommend()` with the query object completed before. Finally, if we don't need to execute the recommender system again, we can finish its execution calling the method `closeRecommender()`. Our example has the next instructions:
 
-```
+```java
 public static void main(String[] args) {
 	...
     
@@ -247,7 +245,7 @@ public static void main(String[] args) {
 
 Finally, we print the result of our recommender system:
 
-```
+```java
 public static void main(String[] args) {
   ...
   
