@@ -412,4 +412,4 @@ public static void main(String[] args) {
 }
 ```
 
-The complete example is included in [RecoLibry-Example](https://github.com/jljorro/RecoLibry-Examples) repository. It is the example included in the package `es.ucm.fdi.gaia.recolibry.example.test1`.
+The complete example is included in [RecoLibry-Example](https://github.com/jljorro/RecoLibry-Examples) repository. This example is in the package `es.ucm.fdi.gaia.recolibry.example.test1`.
