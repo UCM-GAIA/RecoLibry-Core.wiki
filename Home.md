@@ -9,6 +9,7 @@ En esta wiki se explica cómo desarrollar sistemas recomendadores usando la libr
 	- [Sistema Recomendador Basado en Contenido 2](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recommendador-Basado-en-Contenido)
   	- [Sistema Recomendador de Filtrado Colaborativo 1](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recomendador-de-Filtrado-Colaborativo)
   	- [Sistema Recomendador de Filtrado Colaborativo 2](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Sistema-Recomendador-de-Filtrado-Colaborativo)
+6. [JavaDoc](https://ucm-gaia.github.io/RecoLibry-Core/)
 
 Si quiere ver algunos ejemplos de sistemas recomendadores implementados con esta librería, puede visitar el repositorio [RecoLibry-Examples](https://github.com/jljorro/RecoLibry-Examples).
 
