@@ -9,5 +9,6 @@ This wiki explains how to develop recommendation systems using the **RecoLibry-C
     - [Content-Based Recommender System 2](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Content-Based-recommender-system-2)
     - [Collaborative Filtering Recommender System 1](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Collaborative-Filtering-recommender-system-1)
     - [Collaborative Filtering Recommender System 2](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Collaborative-Filtering-recommender-system-2)
+6. [JavaDoc](https://ucm-gaia.github.io/RecoLibry-Core/)
 
 If you want to see some examples of recommended systems implemented with this library, you can visit the repository [RecoLibry-Examples](https://github.com/jljorro/RecoLibry-Examples).
