@@ -32,8 +32,6 @@ In this section, we explain how create a new Maven project and how we can includ
 
   ![Project structure](https://user-images.githubusercontent.com/10074365/58242946-05392e80-7d50-11e9-9e6b-75d18c385e5d.png)
 
-- **IntelliJ IDEA:**
-
 ## Import RecoLibry-Core in project
 
 Next, we need to add RecoLibry-Core as a dependency of our project. To do that, we edit the `pom.xml` file and, into `dependencies` tag, we include the next code:
@@ -42,7 +40,7 @@ Next, we need to add RecoLibry-Core as a dependency of our project. To do that, 
 <dependency>
     <groupId>es.ucm.fdi.gaia</groupId>
     <artifactId>RecoLibry-Core</artifactId>
-    <version>0.0.2</version>
+    <version>0.0.4</version>
 </dependency>
 ```
 
