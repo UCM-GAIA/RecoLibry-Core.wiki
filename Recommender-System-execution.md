@@ -41,15 +41,15 @@ When we initialized our query object, we can work with the attributes of our que
 
 - `getAttributeValue(name)`: it returns the value that contains the attribute with the corresponding name.
 
-When we want to clean all the information in the query object, we can execute the `initialize()` method. If we complete the query, we can see it to our recommender system.
+When we want to clean all the information in the query object, we can execute the `initialize()` method. After filling in the query, we can send it to our recommender system.
 
 ## `RecommenderSystem`
 
 To execute the recommender system, we need to execute the following steps:
 
-- **Initialize:** The first step is to initialize the recommender system. This method executes all necessary actions to prepare the recommender system. For example, in a content-based recommender system, this step load all items information in the system. We need to execute this step once.
+- **Initialize:** The first step is to initialize the recommender system. This method executes all the previous actions needed to set up the recommender system. For example, in a content-based recommender system, this step will load item information in the recommender system. We need to execute this step once.
 - **Recommend:** Next, we execute the query to obtain a recommendation. We can execute this step as we want. In every execution, the recommender system returns a list of `RecommenderResult`.
-- **Close:** When we finish executing the recommender system, it is necessary to close it correctly. We execute it when we finish using the recommender system.
+- **Close:** It is necessary to close the recommender system correctly before shutting it down. We execute it when we stop using the recommender system.
 
 An example to execute a query in the recommender system is:
 
@@ -68,6 +68,6 @@ Next, we explain all the methods that we can execute in the recommended results.
 A recommender system result is saved in a RecommenderResult object. It contains 2 attributes:
 
 - **Recommended Item:** The item returned as a recommendation by the system. The item class depends on the recommender system type.
-- **Recommendaiton value:** It is a numeric value that represents the recommendation level of the corresponding item. The range of this value will depend on the recommender system built.
+- **Recommendation value:** It is a numeric value that represents the recommendation level of the corresponding item. The range of this value will depend on the recommender system built.
 
 In addition, it contains a method get for each element and a method `toString()` that return both elements in text format.
