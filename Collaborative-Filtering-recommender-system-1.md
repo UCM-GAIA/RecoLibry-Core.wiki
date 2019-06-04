@@ -40,9 +40,9 @@ In this example, we don't need to create an auxiliary class. For this reason, th
 
 In RecoLibry-Core, the recommender system configuration consists on to define the components that we will use. RecoLibry-Core uses the library [Guice](https://github.com/google/guice) from Google to build the recommender system. If you need more information about how it works in RecoLibry-Core, you can visit the [Configuration section](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configure-Recommender-System).
 
-In our example, we will use the `RecommenderMahoutCFUser` algorithm. This algorithm needs other components that we must define before. These components are a data model, a user similarity function, a neighborhood component and the number of results to return. We start defining the data model.
+In our example, we will use the `RecommenderMahoutCFUser` algorithm. This algorithm needs other components that we must define before. These components are a data model, a user similarity function, a neighbourhood component and the number of results to return. We start defining the data model.
 
-Our data model is a `MahoutFileDataModel`. This component needs two attributes that we will link in the configuration: a file where is saved the ratings and the delimiter used in our CSV file. We write these links in our configuration method:
+Our data model is a `MahoutFileDataModel`. This component needs two attributes that we will bind in the configuration: a file where is saved the ratings and the delimiter used in our CSV file. We write these bindings in our configuration method:
 
 ```java
 protected void configure() {
@@ -50,7 +50,7 @@ protected void configure() {
   //Define file object
   File file = new File(System.getProperty("user.dir") + "/data/ratings.csv");
     
-  //Link file into source parameter of DataModel
+  //Bind file into source parameter of DataModel
   bind(File.class)
     .annotatedWith(Names.named("source"))
     .toInstance(file);
@@ -78,11 +78,11 @@ protected void configure() {
 }
 ```
 
-In Mahout algorithms, some components are used in many other components. However, we define the link once. It is because the Guice library will reuse the first link and it not necessary to define it again.
+In Mahout algorithms, some components are used in many other components. However, we define the binding once. It is because the Guice library will reuse the first binding and it not necessary to define it again.
 
-In Mahout algorithms, some components are used in many other components. However, we define the link once. It is because the Guice library will reuse the first link and it not necessary to define it again. For example, DataModel is used in the similarity function, neighborhood method and the final system. In this case, we only define one link.
+In Mahout algorithms, some components are used in many other components. However, we define the binding once. It is because the Guice library will reuse the first binding and it not necessary to define it again. For example, DataModel is used in the similarity function, neighbourhood method and the final system. In this case, we only define one binding.
 
-Next, we will complete the user similarity function. We will use the MahoutUserSimilarity component. However, this component needs a DataModel (defined before) and what type of similarity function used. To define the function, we must indicate the name of the function in `TypeUserSimilarity` attribute. This function could be:  `CityBlock`, `Euclidean`, `LogLike`, `Pearson`, `Spearman`, `Tanimoto` y `UncenteredCosine`. In this example, we will use the Euclidean function. When we implement this, we can define the link of the User similarity function:
+Next, we will complete the user similarity function. We will use the MahoutUserSimilarity component. However, this component needs a DataModel (defined before) and what type of similarity function used. To define the function, we must indicate the name of the function in `TypeUserSimilarity` attribute. This function could be:  `CityBlock`, `Euclidean`, `LogLike`, `Pearson`, `Spearman`, `Tanimoto` y `UncenteredCosine`. In this example, we will use the Euclidean function. When we implement this, we can define the binding of the User similarity function:
 
 ```java
 protected void configure() {
@@ -154,7 +154,7 @@ protected void configure() {
   bind(RecommenderAlgorithm.class)
   	.to(RecommenderMahoutCFUser.class);
 
-	//Link the query class used in the recommender system
+	//Bind the query class used in the recommender system
 	bind(Query.class)
 		.to(MahoutCFUserQuery.class);
 }
