@@ -417,5 +417,3 @@ public static void main(String[] args) {
     System.out.println(r);
 }
 ```
-
-The complete example is included in [RecoLibry-Example](https://github.com/jljorro/RecoLibry-Examples) repository. This example is in the package `es.ucm.fdi.gaia.recolibry.example.test1`.
