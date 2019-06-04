@@ -1,8 +1,8 @@
-After [creating an instance of the recommender system](), we explain the classes and steps to perform recommendations using our recommender system. There are 3 classes that we will use during the execution of our recommender system:
+After [creating an instance of the recommender system](), we explain the classes and steps to perform recommendations using our recommender system. There are 3 instances that we will use during the execution of our recommender system:
 
 - `RecommenderSystem`: the instance of the recommender systems created.
-- `Query`: the class that stores all the information about the query needed to execute in the recommender system.
-- `RecommenderResult`: the class that stores the result of a recommendation performed using our recommender system. This result contains the item recommended and a recommendation value.
+- `Query`: this instance stores all information about the query needed to execute in the recommender system.
+- `RecommenderResult`: an instance that stores the result of a recommendation performed using our recommender system. This result contains the item recommended and a rating value.
 
 The first step is to create a new recommender system and save it in a variable:
 
@@ -22,7 +22,7 @@ The recommendation system returns the correct instance of `Query`. To do this, w
 Query query = recSys.getQuery();
 ```
 
-When the system returns the query object, its attributes are not initializated. To initialize these attributes is necessary to execute the `initialize()` method of our query:
+When the system returns the query object, its attributes are not initialized. To initialize these attributes is necessary to execute the `initialize()` method of our query:
 
 ```java
 query.initialize();
@@ -30,7 +30,7 @@ query.initialize();
 
 When we initialized our query object, we can work with the attributes of our query. The actions we can execute are:
 
-- `getAttributesNames()`: it returns the name and data type of all query´s attributes.
+- `getAttributeNames()`: it returns the name and data type of all query´s attributes.
 
 - `setAttributeName(name,value)`: it sets the value sent in the value parameter in the attribute with the corresponding name. For example, to set the user identifier in our query, we must execute these instructions:
 
@@ -61,13 +61,13 @@ List<RecommenderResult> results = recSys.recommend(Query);
 recSys.closeRecommender();
 ```
 
-Next, we explain all the methods that we can execute in the recommended results.
+Next, we explain the information contained in the results.
 
 ## `RecommenderResult`
 
-A recommender system result is saved in a RecommenderResult object. It contains 2 attributes:
+A recommender system result is saved in a `RecommenderResult` object. It contains 2 attributes:
 
 - **Recommended Item:** The item returned as a recommendation by the system. The item class depends on the recommender system type.
-- **Recommendation value:** It is a numeric value that represents the recommendation level of the corresponding item. The range of this value will depend on the recommender system built.
+- **Rating value:** It is a numeric value that represents the rating predicted of the corresponding item. The range of this value will depend on the recommender system built.
 
 In addition, it contains a method get for each element and a method `toString()` that return both elements in text format.
