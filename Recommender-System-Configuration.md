@@ -45,7 +45,9 @@ protected void configure() {
 }
 ```
 
-The next steps to add in configure is to define all bindings between components used in our recommender systems. There are two binding types, depending on the component requirement: class binding and instance binding. The first one is used to define that one class will substitute a parent class. For example, this is used to specify the algorithm of the recommender system:
+The next steps to add in configure is to define all bindings between components used in our recommender systems. In RecoLibry-Core we use the library Guice to build the recommender systems. It uses bindings to define which components uses. A binding is an instruction to inject a class in a constructor. For example, RecoLibry-Core has an interface called RecommenderAlgorithm. We use the bindings to set the corresponding implementation, for example, RecommenderJColibri.
+
+There are two binding types, depending on the component requirement: class binding and instance binding. The first one is used to define that one class will substitute a parent class. For example, this is used to specify the algorithm of the recommender system:
 
 ```java
 bind(RecommenderAlgorithm.class)
