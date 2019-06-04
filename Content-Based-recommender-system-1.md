@@ -1,4 +1,4 @@
-The complete example is implemented in the [test1](https://github.com/jljorro/RecoLibry-Examples/tree/master/src/main/java/es/ucm/fdi/gaia/examples/test1) of [RecoLibry-Example](https://github.com/jljorro/RecoLibry-Examples) repository.
+The complete example is implemented in the [test1](https://github.com/UCM-GAIA/RecoLibry-Examples/tree/master/src/main/java/es/ucm/fdi/gaia/examples/test1) of [RecoLibry-Example](https://github.com/jljorro/RecoLibry-Examples) repository.
 ***
 
 
