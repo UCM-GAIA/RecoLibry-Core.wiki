@@ -6,9 +6,9 @@ On the other hand, the configuration file simplifies the way to define a recomme
 
 Next, we explain how to configure a recommender system with both methods.
 
-## Extend `RecSysConfiguration`
+## Extending `RecSysConfiguration`
 
-As we explained before, the first method is making a class that extends the RecSysConfiguration class. This class must implement 2 methods from RecSysConfiguration: generateClass and configure. The class template is:
+As we explained before, the first method consists on implementing a class that extends the `RecSysConfiguration` class. This class must implement 2 methods from `RecSysConfiguration`: `generateClass` and `configure`.
 
 ```java
 public class TestConfiguration extends RecSysConfiguration {
@@ -26,7 +26,7 @@ public class TestConfiguration extends RecSysConfiguration {
 }
 ```
 
-The main goal of `generateClass()` is building an auxiliary class for the recommender system. For example, we can implement this function to build a bean class that saves the items´ descriptions. It is usefully in content-based recommender systems. On the other hand, we declare the components to link for the recommender system in `configure()`.
+The main goal of `generateClass()` is building an auxiliary class for the recommender system. For example, we can implement this function to build a bean class that saves the items' descriptions. It is usefully in content-based recommender systems. On the other hand, in `configure()` method we declare the components to link for the recommender system.
 
 If we need to implement a new class, the first instructions to add in configure is: `compile()` to build the class, `compile()` to compile the new class, and save the new class in a variable. The compile function is inherited from `RecSysConfiguration` class. If we implemented the generated class function, our configure method should start as follow:
 
@@ -66,21 +66,19 @@ As we can observe, these links type contains an annotation. The reason for that 
 
 In addition, some components could need other components. It depends on the recommender algorithm selected. The best way is looking up the documentation of each component that we want to add.
 
-## Make a configuration file
+## Create a configuration file
 
 Another option to configure a recommender system is using a `json` file. The configuration file should contain two elements to define the functions explained before:
 
-- `generateClass` it contains the information of the auxiliary class to create.
-- `configure` it contains a list of all components links to build the recommender system.
+- `generateClass`: it contains the information of the auxiliary class to create.
+- `configure`: it contains a list of all components links to build the recommender system.
 
-In case to build a new class, the generate class object will be a JSON object with the next attributes:
+In case to build a new class, the `generateClass` object will be a JSON object with the folllowing attributes:
 
 - `packageName`: package name where will be created the new auxiliary class.
 - `className`: class name of the auxiliary class to create.
 - `attributes`: a list that contains all attributes with a simple type (`Integer`, `Double`, `Float`, `String`, `Boolean`) included in the auxiliary class. Each attribute will contain a `name` value and a `type` value.
 - `attributesList`: a list that contains all attributes with `List<>` type. Just like simple attributes, the list attributes has a `name` value, with the name of the attribute, and `type` value with the type of the `List<>`.
-
-The `generateClass` format to make a new class is:
 
 ```json
 "generateClass": {
