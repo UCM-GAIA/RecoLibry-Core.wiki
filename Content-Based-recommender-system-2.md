@@ -1,4 +1,4 @@
-The complete example is implemented in the [test2](https://github.com/jljorro/RecoLibry-Examples/tree/master/src/main/java/es/ucm/fdi/gaia/examples/test2) of [RecoLibry-Example](https://github.com/jljorro/RecoLibry-Examples) repository.
+The complete example is implemented in the [test2](https://github.com/UCM-GAIA/RecoLibry-Examples/tree/master/src/main/java/es/ucm/fdi/gaia/examples/test2) of [RecoLibry-Example](https://github.com/UCM-GAIA/RecoLibry-Examples) repository.
 ***
 
 In this section, we explain how to build a content-based recommender system with **RecoLibry-Core**.  This example builds the recommender system using a configuration file. We will make a recommender system of movies. It will recommend movies with similar genres than a user profile. To build this recommender system, it is necessary to download the file `movies.csv` form [Movielens 100K](https://grouplens.org/datasets/movielens/) dataset and insert it in your project.
