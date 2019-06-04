@@ -1,3 +1,5 @@
+**RecoLibry-Core** is a Java library to implement recommender systems. This library follows a component-based architecture that facilitates the reuse of existing third-party frameworks and allows the creation of new elements to be included in recommendation systems. *RecoLibry-Core* defines the scheme of a recommender system using a set of interfaces and abstract classes.
+
 This wiki explains how to develop recommendation systems using the **RecoLibry-Core** framework. The content of this wiki is:
 
 1. [Configure new project](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configure-new-project)
