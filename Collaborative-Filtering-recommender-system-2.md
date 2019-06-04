@@ -1,4 +1,4 @@
-The complete example is implemented in the [test4](https://github.com/jljorro/RecoLibry-Examples/tree/master/src/main/java/es/ucm/fdi/gaia/examples/test4) of [RecoLibry-Example](https://github.com/jljorro/RecoLibry-Examples) repository.
+The complete example is implemented in the [test4](https://github.com/UCM-GAIA/RecoLibry-Examples/tree/master/src/main/java/es/ucm/fdi/gaia/examples/test4) of [RecoLibry-Example](https://github.com/UCM-GAIA/RecoLibry-Examples) repository.
 ***
 
 In this section, we explain how to configure, deploy and execute a **collaborative filtering recommender system** with *RecoLibry-Core*. It uses a configuration file to configure the recommender system. This example implements a recommender system for movies. To build this recommender system, it is necessary to download the file `ratings.csv`from [Movielens 100K](https://grouplens.org/datasets/movielens/) dataset and insert it in your project.
