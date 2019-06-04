@@ -1,15 +1,5 @@
 *RecoLibry-Core* allows us to implement new algorithms for recommendation systems. In this section, we explain the structure we must follow in the implementation of a new algorithm and also, if we need more components, how we define the dependency injections.
 
-## Main structure
-
-The following diagram shows the most important classes that are used in RecoLibry-Core to create a recommendation system:
-
-![UML class diagram](https://user-images.githubusercontent.com/10074365/58796578-f1b67f00-85fd-11e9-8eac-ef42a069bfc9.png)
-
-The main class is `RecommenderSystem`. It executes all recommender system steps and it returns the query with the information needed by the algorithm. To do that, `RecommenderSystem` has two attributes: `algorithm`  and `query`. The first one contains an instance of a `RecommenderAlgorithm`. It will be a class that implements the `RecommenderAlgorithm` interface. In addition, it contains a class that implements the `Query` interface. It stores the information needed to execute a query in the recommender system. Finally, the recommender system results will be returned in `RecommendedResult` objects. These objects contain an item recommended and its corresponding recommended value. To know how is the execution flow of a recommender system in RecoLibry-Core, we recommend reviewing the section [execute recommender system](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Recommender-System-execution).
-
-As you can see, when we want to implement a new algorithm we must create a class that implements the `RecommenderAlgorithm` interface. In addition, we need to create a class that implements the `Query` interface. Next, we explain how to implement both interfaces.
-
 ## New algorithm
 
 To make a new algorithm, we must create a class that implements the `RecommenderAlgorithm `interface. This new class must complete the next three methods: `init()`, `recommend()` and `close()`.
