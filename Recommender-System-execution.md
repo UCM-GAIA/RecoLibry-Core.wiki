@@ -41,7 +41,7 @@ When we initialized our query object, we can work with the attributes of our que
 
 - `getAttributeValue(name)`: it returns the value that contains the attribute with the corresponding name.
 
-When we want to clean all the information in the query object, we can execute the `initialize()` method. After filling in the query, we can send it to our recommender system.
+When we want to clean all the information in the query object, we can execute the `initialize()` method. After filling in the query, we can send it to our recommender system. You can visit [https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Implement-new-algorithm#new-query](recommender system execution) to know all methods included in a `Query` class.
 
 ## `RecommenderSystem`
 
