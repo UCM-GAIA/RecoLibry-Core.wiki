@@ -1,4 +1,7 @@
-In this section, we explain how to configure, deploy and execute a **collaborative filtering recommender system** with *RecoLibry-Core*. This example implements a recommender system for movies. To build this recommender system, it is necessary to download the file `ratings.csv`from [Movielens 100K](https://grouplens.org/datasets/movielens/) dataset and insert it in your project.
+The complete example is implemented in the [test4](https://github.com/jljorro/RecoLibry-Examples/tree/master/src/main/java/es/ucm/fdi/gaia/examples/test4) of [RecoLibry-Example](https://github.com/jljorro/RecoLibry-Examples) repository.
+***
+
+In this section, we explain how to configure, deploy and execute a **collaborative filtering recommender system** with *RecoLibry-Core*. It uses a configuration file to configure the recommender system. This example implements a recommender system for movies. To build this recommender system, it is necessary to download the file `ratings.csv`from [Movielens 100K](https://grouplens.org/datasets/movielens/) dataset and insert it in your project.
 
 ------
 
@@ -20,7 +23,7 @@ First, we are going to configure the recommender system. In this example, we use
 
 ```json
 {
-	"configure": [
+  "configure": [
     ...
   ]
 }
@@ -30,22 +33,22 @@ In this attribute, we define which components are in our recommender system. To 
 
 In this example, we will use the `MahoutRecommenderCFUser` algorithm. This algorithm needs other components that we must define before. These components are a data model factory, a user similarity function, a neighborhood component and the number of results to return. We start defining the data model.
 
-The `DataModelFactory` needs two attributes that we will link in the configuration: a file where is saved the ratings and the delimiter used in our CSV file. We add these links in our configuration attribute:
+The `DataModelFactory` needs two attributes that we will bind in the configuration: a file where is saved the ratings and the delimiter used in our CSV file. We add these bindings in our configuration attribute:
 
 ```json
 "configure": [
   {
-	  "type": "Instance",
-		"bind": "java.lang.String",
-		"annotated": "source",
-		"to": "./data/ratings.csv"
-	},
-	{
-		"type": "Instance",
-		"bind": "java.lang.String",
-		"annotated": "delimiter",
-		"to": ","
-	},
+    "type": "Instance",
+    "bind": "java.lang.String",
+    "annotated": "source",
+    "to": "./data/ratings.csv"
+  },
+  {
+    "type": "Instance",
+    "bind": "java.lang.String",
+    "annotated": "delimiter",
+    "to": ","
+  },
   ...
 ]
 ```
@@ -55,37 +58,37 @@ Next, we add an instruction to add our `DataModelFactory`:
 ```json
 "configure": [
   ...,
-	{
-		"type": "Class",
-		"bind": "java.lang.Object",
-		"annotated": null,
-		"to": "es.ucm.fdi.gaia.recolibry.implementations.mahout.models.DataModelFactory"
-	},
+  {
+    "type": "Class",
+    "bind": "java.lang.Object",
+    "annotated": null,
+    "to": "es.ucm.fdi.gaia.recolibry.implementations.mahout.models.DataModelFactory"
+  },
   ...
 ]
 ```
 
-In Mahout algorithms, some components are used in many other components. However, we define the link once. It is because the Guice library will reuse the first link and it not necessary to define it again.
+In Mahout algorithms, some components are used in many other components. However, we define the binding once. It is because the Guice library will reuse the first binding and it not necessary to define it again.
 
-In Mahout algorithms, some components are used in many other components. However, we define the link once. It is because the Guice library will reuse the first link and it not necessary to define it again. For example, `DataModelFactory` is used in the similarity function, neighborhood method and the final system. In this case, we only define one link.
+In Mahout algorithms, some components are used in many other components. However, we define the binding once. It is because the Guice library will reuse the first binding and it not necessary to define it again. For example, `DataModelFactory` is used in the similarity function, neighbourhood method and the final system. In this case, we only define one binding.
 
-Next, we will complete the user similarity function. We will use the MahoutUserSimilarity component. However, this component needs a DataModel (defined before) and what type of similarity function used. To define the function, we must indicate the name of the function in `TypeUserSimilarity` attribute. This function could be: `CityBlock`, `Euclidean`, `LogLike`, `Pearson`, `Spearman`, `Tanimoto` y `UncenteredCosine`. In this example, we will use the Euclidean function. When we implement this, we can define the link of the User similarity function:
+Next, we will complete the user similarity function. We will use the MahoutUserSimilarity component. However, this component needs a DataModel (defined before) and what type of similarity function used. To define the function, we must indicate the name of the function in `TypeUserSimilarity` attribute. This function could be: `CityBlock`, `Euclidean`, `LogLike`, `Pearson`, `Spearman`, `Tanimoto` y `UncenteredCosine`. In this example, we will use the Euclidean function. When we implement this, we can define the binding of the User similarity function:
 
 ```json
 "configure": [
   ...,
   {
-		"type": "Instance",
-		"bind": "java.lang.String",
-		"annotated": "TypeUserSimilarity",
-		"to": "Euclidean"
-	},
-	{
-		"type": "Class",
-		"bind": "org.apache.mahout.cf.taste.similarity.UserSimilarity",
-		"annotated": null,
-		"to": "es.ucm.fdi.gaia.recolibry.implementations.mahout.cfUser.MahoutUserSimilarity"
-	},
+    "type": "Instance",
+    "bind": "java.lang.String",
+    "annotated": "TypeUserSimilarity",
+    "to": "Euclidean"
+  },
+  {
+    "type": "Class",
+    "bind": "org.apache.mahout.cf.taste.similarity.UserSimilarity",
+    "annotated": null,
+    "to": "es.ucm.fdi.gaia.recolibry.implementations.mahout.cfUser.MahoutUserSimilarity"
+  },
   ...
 ]
 ```
@@ -96,39 +99,39 @@ After the definition of the similarity function, we must define how to apply the
 "configure": [
   ...,
   {
-		"type": "Instance",
-		"bind": "java.lang.String",
-		"annotated": "TypeNeighborhood",
-		"to": "NearestN"
+    "type": "Instance",
+    "bind": "java.lang.String",
+    "annotated": "TypeNeighborhood",
+    "to": "NearestN"
   },
-	{
-		"type": "Instance",
-		"bind": "java.lang.Integer",
-		"annotated": "N-Users",
-		"to": 5
-	},
-	{
-		"type": "Instance",
-		"bind": "java.lang.Double",
-		"annotated": "Threshold",
-		"to": 0.0
-	},
+  {
+    "type": "Instance",
+    "bind": "java.lang.Integer",
+    "annotated": "N-Users",
+    "to": 5
+  },
+  {
+    "type": "Instance",
+    "bind": "java.lang.Double",
+    "annotated": "Threshold",
+    "to": 0.0
+  },
   ...
 ]
 ```
 
-Next, we can define the neighborhood component that we will use in our system:
+Next, we can define the neighbourhood component that we will use in our system:
 
 ```json
 "configure": [
-	...,
-	{
-		"type": "Class",
-		"bind": "org.apache.mahout.cf.taste.neighborhood.UserNeighborhood",
-		"annotated": null,
-		"to": "es.ucm.fdi.gaia.recolibry.implementations.mahout.cfUser.MahoutUserNeighborhood"
-	},
-	...
+  ...,
+  {
+    "type": "Class",
+    "bind": "org.apache.mahout.cf.taste.neighborhood.UserNeighborhood",
+    "annotated": null,
+    "to": "es.ucm.fdi.gaia.recolibry.implementations.mahout.cfUser.MahoutUserNeighborhood"
+  },
+  ...
 ]
 ```
 
@@ -136,25 +139,25 @@ The next step is to define the maximum number of recommendations that we want to
 
 ```json
 "configure":[
-	...,
-	{
-		"type": "Instance",
-		"bind": "java.lang.Integer",
-		"annotated": "numResults",
-		"to": 15
-	},
-	{
-		"type": "Class",
-		"bind": "es.ucm.fdi.gaia.recolibry.api.RecommenderAlgorithm",
-		"annotated": null,
-		"to": "es.ucm.fdi.gaia.recolibry.implementations.mahout.cfUser.RecommenderMahoutCFUser"
-	},
-	{
-		"type": "Class",
-		"bind": "es.ucm.fdi.gaia.recolibry.api.Query",
-		"annotated": null,
-		"to": "es.ucm.fdi.gaia.recolibry.implementations.mahout.cfUser.MahoutCFUserQuery"
-	}
+  ...,
+  {
+    "type": "Instance",
+    "bind": "java.lang.Integer",
+    "annotated": "numResults",
+    "to": 15
+  },
+  {
+    "type": "Class",
+    "bind": "es.ucm.fdi.gaia.recolibry.api.RecommenderAlgorithm",
+    "annotated": null,
+    "to": "es.ucm.fdi.gaia.recolibry.implementations.mahout.cfUser.RecommenderMahoutCFUser"
+  },
+  {
+    "type": "Class",
+    "bind": "es.ucm.fdi.gaia.recolibry.api.Query",
+    "annotated": null,
+    "to": "es.ucm.fdi.gaia.recolibry.implementations.mahout.cfUser.MahoutCFUserQuery"
+  }
 ]
 ```
 
@@ -167,13 +170,13 @@ For the next steps, we will create a new class called Main. This class will cont
 ```java
 public class Main {
 
-	public static RecommenderSystem getRecommender() {
+  public static RecommenderSystem getRecommender() {
 	
-	}
+  }
 	
-	public static void main(String[] args) {
+  public static void main(String[] args) {
 	
-	}
+  }
 
 }
 ```
@@ -259,5 +262,3 @@ public static void main(String[] args) {
     System.out.println(r);
 }
 ```
-
-The complete example is included in [RecoLibry-Example](https://github.com/jljorro/RecoLibry-Examples) repository. This example is in the package `es.ucm.fdi.gaia.recolibry.example.test4`.
