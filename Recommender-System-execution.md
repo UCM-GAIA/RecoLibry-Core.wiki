@@ -1,8 +1,8 @@
-After [creating an instance of the recommender system](), we explain the classes and steps to execute the system. There are 3 classes that we use during the execution of our recommender system:
+After [creating an instance of the recommender system](), we explain the classes and steps to perform recommendations using our recommender system. There are 3 classes that we will use during the execution of our recommender system:
 
-- `Query`: class to save all information about the query that we want to execute in the recommender system.
 - `RecommenderSystem`: the instance of the recommender systems created.
-- `RecommenderResult`: class to save a result of the recommender system. This result contains the item recommended and a recommendation value.
+- `Query`: the class that stores all the information about the query needed to execute in the recommender system.
+- `RecommenderResult`: the class that stores the result of a recommendation performed using our recommender system. This result contains the item recommended and a recommendation value.
 
 The first step is to create a new recommender system and save it in a variable:
 
