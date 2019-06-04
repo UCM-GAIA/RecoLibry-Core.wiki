@@ -103,8 +103,12 @@ Next, we define all bindings to build the recommender system. These bindings are
 
 ```json
 "configure": [
-  BIND_TO_1,
-  BIND_TO_2,
+  {
+    "type": "...",
+    "bind": "...",
+    "annotated": "...",
+    "to": "...
+  },
   ...
 ]
 ```
