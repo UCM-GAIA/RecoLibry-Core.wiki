@@ -149,7 +149,9 @@ protected void configure() {
 }
 ```
 
-Next, we configure the recommender algorithm. In this example, we will use the `RecommenderJColibri` algorithm. This algorithm needs extra components: a connector and similarity functions. We start to define the connector. The movie's description is in CSV file. For this reason, we are going to configure a `CSVConnector`. This connector needs 3 elements: a `BeansFactory` to convert the CSV data in `MoviesDescriptions`, the path of out file and a `boolean` data that set if the CSV file contains a title row. We link these elements to our `CSVConnector`:
+Next, we configure the recommender algorithm. In this example, we will use the `RecommenderJColibri` algorithm. This algorithm needs extra components: a connector and similarity functions. We start to define the connector.
+
+The movie's description is in CSV file. For this reason, we are going to configure a `CSVConnector`. This connector needs 3 elements: a `BeansFactory` to convert the CSV data in `MoviesDescriptions`, the path of out file and a `boolean` data that set if the CSV file contains a title row. We link these elements to our `CSVConnector`:
 
 ```java
 protected void configure() {
