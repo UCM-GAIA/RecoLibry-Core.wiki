@@ -2,7 +2,7 @@
 - [Configure new project](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configure-new-project)
 - [Recommender System Configuration](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configure-Recommender-System)
 - [Building Recommender System](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Building-recommender-system)
-- [Execute Recommender System](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Recommender-System-execution)
+- [Recommender System execution](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Recommender-System-execution)
 - [Implement a new algorithm](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Implement-new-algorithm)
 - Examples:
 	- [Content-Based Recommender System 1](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Content-Based-recommender-system-1)
