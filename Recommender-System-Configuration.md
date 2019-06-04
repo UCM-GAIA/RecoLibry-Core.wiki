@@ -40,7 +40,7 @@ protected void configure() {
   compile();
   
   //Save the class object
-  Class<?> clazz = Class.forName(PACKAGE_AND_NAME_CLASS);
+  Class<?> clazz = Class.forName(PACKAGE_AND_CLASS_NAME);
   
 }
 ```
@@ -82,18 +82,18 @@ In case to build a new class, the `generateClass` object will be a JSON object w
 
 ```json
 "generateClass": {
-  "packageName": NAME_OF_PACKAGE,
-  "className": NAME_OF_CLASS,
+  "packageName": "NAME_OF_THE_PACKAGE",
+  "className": "NAME_OF_THE_CLASS",
   "attributes": [
     {
-      "name": ATTRIBUTE_1,
-      "type": SIMPLE_TYPE
+      "name": "ATTRIBUTE_1",
+      "type": "SIMPLE_TYPE"
     }
   ],
   "attributesList": [
     {
-      "name": ATTRIBUTE_LIST_1,
-      "type": LIST_TYPE
+      "name": "ATTRIBUTE_LIST_1",
+      "type": "LIST_TYPE_1"
     }
   ]
 }
