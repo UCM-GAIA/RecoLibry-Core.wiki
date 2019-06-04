@@ -1,6 +1,6 @@
 :gb:**[Development guide](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Home-English)**:
 - [Configure new project](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configure-new-project)
-- [Recommender System Configuration](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configure-Recommender-System)
+- [Recommender System Configuration](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Recommender-System-Configuration)
 - [Building Recommender System](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Building-recommender-system)
 - [Recommender System execution](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Recommender-System-execution)
 - [Implement a new algorithm](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Implement-new-algorithm)
