@@ -10,7 +10,7 @@ The main class is `RecommenderSystem`. It executes all recommender system steps 
 
 As you can see, when we want to implement a new algorithm we must create a class that implements the `RecommenderAlgorithm` interface. In addition, we need to create a class that implements the `Query` interface. Next, we explain how to implement both interfaces.
 
-##Wiki index
+## Wiki index
 
 This wiki explains how to develop recommendation systems using the **RecoLibry-Core** framework. The content of this wiki is:
 
