@@ -32,7 +32,7 @@ When we initialized our query object, we can work with the attributes of our que
 
 - `getAttributesNames()`: it returns the name and data type of all query´s attributes.
 
-- `setAttributeName(name,value)`: it sets the value sent in the value parameter in the attribute with the corresponding name. For example, to set the user identity in our query, we must execute these instructions:
+- `setAttributeName(name,value)`: it sets the value sent in the value parameter in the attribute with the corresponding name. For example, to set the user identifier in our query, we must execute these instructions:
 
   ```java
   long user = 414;
