@@ -155,7 +155,7 @@ protected void configure() {
 
 Next, we configure the recommender algorithm. In this example, we will use the `RecommenderJColibri` algorithm. This algorithm needs extra components: a connector and similarity functions. We start to define the connector.
 
-The movie's description is in CSV file. For this reason, we are going to configure a `CSVConnector`. This connector needs 3 elements: a `BeansFactory` to convert the CSV data in `MoviesDescriptions`, the path of out file and a `boolean` data that set if the CSV file contains a title row. We link these elements to our `CSVConnector`:
+The movie's description is in CSV file. For this reason, we are going to configure a `CSVConnector`. This connector needs 3 elements: a `BeansFactory` to convert the CSV data in `MoviesDescriptions`, the path of out file and a `boolean` data that set if the CSV file contains a title row. We bind these elements to our `CSVConnector`:
 
 ```java
 protected void configure() {
@@ -185,13 +185,13 @@ protected void configure() {
 }
 ```
 
-With these instructions, we have defined all component for `CSVConnector`. Then, we can link our `CSVConnector` to `RecommendeJColibri`:
+With these instructions, we have defined all component for `CSVConnector`. Then, we can bind our `CSVConnector` to `RecommendeJColibri`:
 
 ```java
 protected void configure() {
   ...
 
-  //Link CSVConnector with Connector of RecommenderJColibri
+  //Bind CSVConnector with Connector of RecommenderJColibri
   bind(Connector.class)
     .to(CSVConnector.class);
   
@@ -233,7 +233,7 @@ public class GenresSimilarity implements LocalSimilarityFunction {
 }
 ```
 
-This class will be our local similarity function to compare genres. To add local similarities functions in our recommender system, it is necessary to create a list with all local similarities functions. Then, we can link this list to our recommender algorithm:
+This class will be our local similarity function to compare genres. To add local similarities functions in our recommender system, it is necessary to create a list with all local similarities functions. Then, we can bind this list to our recommender algorithm:
 
 ```java
 protected void configure() {
@@ -244,7 +244,7 @@ protected void configure() {
 	LocalSimilarityConfiguration conf = new LocalSimilarityConfiguration("genres", clazz, new GenresSimilarity());
 	configurations.add(conf);
   
-  //Link local similarity functions
+  //Bind local similarity functions
   bind(new TypeLiteral<List<LocalSimilarityConfiguration>>() {})
 		.toInstance(configurations);
   
@@ -258,7 +258,7 @@ In addition, we must define which global similarity function we will use. In thi
 protected void configure() {
   ...
     
-  //Link global similarity function
+  //Bind global similarity function
   bind(GlobalSimilarityFunction.class)
 		.to(Average.class);
     
@@ -266,13 +266,13 @@ protected void configure() {
 }
 ```
 
-The last element that we need to include in our recommender algorithm is how many results we want to recover. To do that, we link the number of results using the `N-Results` property. Our example will return 10 results:
+The last element that we need to include in our recommender algorithm is how many results we want to recover. To do that, we bind the number of results using the `N-Results` property. Our example will return 10 results:
 
 ```java
 protected void configure() {
   ...
   
-  //Link the number of results to recover
+  //Bind the number of results to recover
   bind(Integer.class)
     .annotatedWith(Names.named("N-Results"))
     .toInstance(10);
@@ -287,7 +287,7 @@ At this moment, we have all the components for the recommender algorithm. The ne
 protected void configure() {
   ...
   
-  //Link the algorithm to use in RecoLibry
+  //Bind the algorithm to use in RecoLibry
   bind(RecommenderAlgorithm.class)
     .to(RecommenderJColibri.class);
     
@@ -295,18 +295,18 @@ protected void configure() {
 }
 ```
 
-Finally, we need to define the `Query` for our recommender system. In our case, the query will be a `QueryJColibri` that contains a `MovieDescription`. First, we link the `MovieDescription` in the `Query` and, next, we set the query type in our recommender system:
+Finally, we need to define the `Query` for our recommender system. In our case, the query will be a `QueryJColibri` that contains a `MovieDescription`. First, we bind the `MovieDescription` in the `Query` and, next, we set the query type in our recommender system:
 
 ```java
 protected void configure() {
   ...
   
-  //Link the name of Java Bean Class (MovieDescription)
+  //Bind the name of Java Bean Class (MovieDescription)
   bind(String.class)
     .annotatedWith(Names.named("BeanClass"))
     .toInstance(PACKAGE_NAME + "." + CLASS_NAME);
 
-  //Link the query class used in the recommender system
+  //Bind the query class used in the recommender system
   bind(Query.class)
     .to(QueryJColibri.class);
 }
