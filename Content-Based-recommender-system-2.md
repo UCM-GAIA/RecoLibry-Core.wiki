@@ -72,7 +72,7 @@ That is all the information that we need to make the auxiliary class. Next, we d
 
 Next, we define which components are in our recommender system. To do that, we define what class or instance is used in our recommender system using the template explained in the [configuration section](https://github.com/UCM-GAIA/RecoLibry-Core/wiki/Configure-Recommender-System).
 
-Next, we configure the recommender algorithm. In this example, we will use the `RecommenderJColibri` algorithm. This algorithm needs extra components: a connector and similarity functions. We start to define the connector. The movie's description is in CSV file. For this reason, we are going to configure a `CSVConnector`. This connector needs 3 elements: a `BeansFactory` to convert the CSV data in `MoviesDescriptions`, the path of out file and a `boolean` data that set if the CSV file contains a title row. We add these links in the list of `configure`:
+Next, we configure the recommender algorithm. In this example, we will use the `RecommenderJColibri` algorithm. This algorithm needs extra components: a connector and similarity functions. We start to define the connector. The movie's description is in CSV file. For this reason, we are going to configure a `CSVConnector`. This connector needs 3 elements: a `BeansFactory` to convert the CSV data in `MoviesDescriptions`, the path of out file and a `boolean` data that set if the CSV file contains a title row. We add these bindings in the list of `configure`:
 
 ```json
 "configure": [
@@ -179,7 +179,7 @@ In addition, we must define which global similarity function we will use. In thi
 ]
 ```
 
-The last element that we need to include in our recommender algorithm is how many results we want to recover. To do that, we link the number of results using the `N-Results` property. Our example will return 10 results:
+The last element that we need to include in our recommender algorithm is how many results we want to recover. To do that, we bind the number of results using the `N-Results` property. Our example will return 10 results:
 
 ```json
 "configure": [
